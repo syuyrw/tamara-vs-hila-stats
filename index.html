@@ -76,6 +76,11 @@ svg .grp:hover .mark { opacity: 1; }
 .excluded { font-size: 0.8rem; color: var(--muted); margin: 0; padding-top: 8px; border-top: 1px solid var(--rule); }
 .excluded b { color: var(--fg); font-weight: 600; }
 [id^="sec-"] { scroll-margin-top: 16px; }
+.acc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.acc div { display: grid; gap: 2px; align-content: start; }
+.acc b { font-family: var(--display); font-size: 1.75rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.acc .k { font-weight: 600; font-size: 0.9rem; }
+.acc span:last-child { font-size: 0.82rem; color: var(--muted); }
 .foot { font-size: 0.8rem; color: var(--muted); max-width: 80ch; margin: 0; }
 </style>
 </head>
@@ -103,6 +108,7 @@ svg .grp:hover .mark { opacity: 1; }
       <div><dt><a href="#sec-words">Words in the same sentence</a></dt><dd>What people are saying when her name comes up.</dd></div>
       <div><dt><a href="#sec-bookends">First and last mention</a></dt><dd>The first and last sentences of 2026 with her name in them.</dd></div>
       <div><dt><a href="#sec-quotes">What people say</a></dt><dd>Ten randomly picked sentences with her name, each tagged with who said it.</dd></div>
+      <div><dt><a href="#sec-accuracy">How accurate is this?</a></dt><dd>How often the transcripts and the Ethan voice match were right in hand checks.</dd></div>
     </dl>
   </section>
 
@@ -170,7 +176,16 @@ svg .grp:hover .mark { opacity: 1; }
     </div>
   </section>
 
-  <p class="foot">The count matches the word "Tamara" anywhere it was spoken. It could include other Tamaras, though spot checks found almost none. Speaker labels come from a voice model checked against 23 hand-labeled clips, and every one was classified correctly. The newest episode in the feed is from Oct 21, 2026.</p>
+  <section class="panel" id="sec-accuracy" aria-labelledby="acc-h">
+    <h2 id="acc-h">How accurate is this?</h2>
+    <p class="sub">Random clips were pulled from the data and checked by ear.</p>
+    <div class="acc">
+      <div><b>96%</b><span class="k">Name heard correctly</span><span>25 of 26 clips really had the name the transcript said.</span></div>
+      <div><b>100%</b><span class="k">Ethan vs. someone else</span><span>41 of 41 clips were sorted correctly. With a sample this size, the true rate is at least 91% (95% confidence).</span></div>
+      <div><b>±10%</b><span class="k">Ethan-only counts</span><span>How much the "said by Ethan" numbers shift when the voice match is made stricter or looser.</span></div>
+    </div>
+    <p class="excluded">The count matches the word "Tamara" wherever it was spoken, so it could include other Tamaras, though the spot checks found almost none. The newest episode in the feed is from Oct 21, 2026.</p>
+  </section>
 </div>
 <div class="tip" id="tip" hidden></div>
 
