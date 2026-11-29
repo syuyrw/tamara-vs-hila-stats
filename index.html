@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="How often Tamara Joseph is mentioned on the H3 Podcast in 2026, who mentions her, and in what context.">
+<meta name="description" content="How often Ethan Klein says Tamara's name vs. Hila's name on the H3 Podcast in 2026, from 100 transcribed, voice-matched episodes.">
 <style>
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; font: 14px/1.5 system-ui, -apple-system, sans-serif; }
 img { max-width: 100%; }
 [hidden] { display: none !important; }
 </style>
-<title>Tamara on H3</title>
+<title>Tamara vs. Hila</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Layout: headline tiles, then a two-column grid of chart panels that stacks to one column on phones */
@@ -83,96 +83,119 @@ svg .grp:hover .mark { opacity: 1; }
 .acc span:last-child { font-size: 0.82rem; color: var(--muted); }
 .foot { font-size: 0.8rem; color: var(--muted); max-width: 80ch; margin: 0; }
 </style>
+<style>
+:root { --tam: #f47230; --hila: #257de0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tam: #e76624; --hila: #338ced; } }
+:root[data-theme="dark"] { --tam: #e76624; --hila: #338ced; }
+.who { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.who i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.h2h { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.h2h th, .h2h td { padding: 9px 10px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: baseline; }
+.h2h th:first-child, .h2h td:first-child { text-align: left; color: var(--muted); font-weight: 400; }
+.h2h thead th { font-size: 0.8rem; border-bottom: 2px solid var(--rule); }
+.h2h td.num { font-family: var(--display); font-size: 1.2rem; white-space: nowrap; }
+.h2h td.num.lead { font-weight: 700; }
+.h2h td.num:not(.lead) { color: var(--muted); }
+.h2h tr:last-child td { border-bottom: 0; }
+.tablewrap { overflow-x: auto; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.pair > div { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.pair h3 { margin: 0; font-size: 0.95rem; }
+.callout { font-size: 0.95rem; margin: 0; max-width: 75ch; }
+</style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Tamara on H3</h1>
-    <p class="lede">This page shows how often Tamara Joseph comes up on the H3 Podcast, who brings her up, and in what context. It covers all 183 episodes published in 2026, through Oct 21. Each episode's audio was downloaded from the podcast feed and transcribed with Whisper, an open-source speech-to-text model. Then every "Tamara" in the transcripts was counted. To tell Ethan apart from everyone else, the voice saying each mention was matched against a voiceprint of Ethan, made from clips that were checked by ear.</p>
+    <h1>Ethan says "Tamara" vs. "Hila" in 2026</h1>
+    <p class="lede">This page compares how often Ethan Klein says Tamara Joseph's name with how often he says his wife Hila's name on the H3 Podcast, and when and how he says each. It covers the 100 episodes Ethan hosted in 2026 (H3 Show and specials, through Oct 21). He's rarely on After Dark, so it's left out. Each episode's audio was transcribed with Whisper, an open-source speech-to-text model. To keep only the mentions Ethan said himself, the voice saying each one was matched against a voiceprint of Ethan, made from clips that were checked by ear.</p>
   </header>
 
-  <div id="sec-tiles"></div>
-  <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+  <section class="panel" id="sec-h2h" aria-labelledby="h2h-h">
+    <h2 id="h2h-h">Head to head</h2>
+    <p class="callout" id="h2h-callout"></p>
+    <div class="tablewrap"><table class="h2h" id="h2h"></table></div>
+  </section>
 
   <section class="panel guide" aria-labelledby="guide-h">
     <h2 id="guide-h">What's on this page</h2>
     <dl>
-      <div><dt><a href="#sec-tiles">Headline numbers</a></dt><dd>The year in eight figures: how often her name came up, how much of that was Ethan, and how she's usually named.</dd></div>
-      <div><dt><a href="#sec-monthly">Mentions per hour</a></dt><dd>Whether she's talked about more or less as the year goes on, split into Ethan and everyone else. Switch to H3 Show only for a fair comparison across months.</dd></div>
-      <div><dt><a href="#sec-rank">Her rank</a></dt><dd>Where she placed among the 17 tracked names each month, by mentions from all speakers.</dd></div>
-      <div><dt><a href="#sec-position">Where in the episode</a></dt><dd>Whether her name comes up near the start, middle or end of an episode.</dd></div>
-      <div><dt><a href="#sec-strip">Every episode</a></dt><dd>One bar per episode, so you can spot runs, spikes and the episodes that skip her.</dd></div>
-      <div><dt><a href="#sec-topeps">Top episodes</a></dt><dd>The eight episodes with the most mentions, with their length, since long specials have more room.</dd></div>
-      <div><dt><a href="#sec-shows">H3 Show vs. After Dark</a></dt><dd>How often each kind of episode mentions her, per hour, and how many episodes of each mention her at all.</dd></div>
-      <div><dt><a href="#sec-nearby">Who comes up around her</a></dt><dd>Which crew names tend to be said close to hers, compared with chance.</dd></div>
-      <div><dt><a href="#sec-words">Words in the same sentence</a></dt><dd>What people are saying when her name comes up.</dd></div>
-      <div><dt><a href="#sec-bookends">First and last mention</a></dt><dd>The first and last sentences of 2026 with her name in them.</dd></div>
-      <div><dt><a href="#sec-quotes">What people say</a></dt><dd>Ten randomly picked sentences with her name, each tagged with who said it.</dd></div>
+      <div><dt><a href="#sec-h2h">Head to head</a></dt><dd>The key numbers for each name side by side. The bigger number in each row is in bold.</dd></div>
+      <div><dt><a href="#sec-monthly">Month by month</a></dt><dd>How often he says each name per hour of show, and how that changes over the year.</dd></div>
+      <div><dt><a href="#sec-position">Where in the episode</a></dt><dd>Whether he says each name near the start, middle or end of an episode.</dd></div>
+      <div><dt><a href="#sec-first">First mention in the show</a></dt><dd>How many minutes into an episode Ethan gets to each name.</dd></div>
+      <div><dt><a href="#sec-strip">Per episode breakdown</a></dt><dd>Both names for each of his 100 episodes, Tamara above the line and Hila below it.</dd></div>
+      <div><dt><a href="#sec-topeps">Top episodes</a></dt><dd>The episodes where he said each name the most.</dd></div>
+      <div><dt><a href="#sec-nearby">Who he names around them</a></dt><dd>Which other names he tends to say close to each one, compared with chance.</dd></div>
+      <div><dt><a href="#sec-words">Words in the same sentence</a></dt><dd>What he's saying when each name comes up.</dd></div>
+      <div><dt><a href="#sec-chat">Super Chats</a></dt><dd>How many times each name comes up in a viewer's Super Chat read on air.</dd></div>
+      <div><dt><a href="#sec-bookends">First and last mention</a></dt><dd>The first and last time he said each name in 2026.</dd></div>
       <div><dt><a href="#sec-accuracy">How accurate is this?</a></dt><dd>How often the transcripts and the Ethan voice match were right in hand checks.</dd></div>
     </dl>
   </section>
 
+  <div class="legend" aria-label="Colors"><span class="who"><i style="background:var(--tam)"></i>Tamara</span><span class="who"><i style="background:var(--hila)"></i>Hila</span></div>
+
   <section class="grid">
     <div class="panel wide" id="sec-monthly">
-      <div class="head"><h2>Mentions per hour of show, by month</h2>
-        <span class="seg" id="mix"><button type="button" id="mix-all" aria-pressed="true" data-v="all">All episodes</button><button type="button" id="mix-h3" aria-pressed="false" data-v="h3">H3 Show only</button></span></div>
-      <p class="sub">Per hour, so that months with more or longer episodes don't look bigger. January and February had no After Dark episodes, where she rarely comes up, so the all-episodes view drops faster than the real change. On the H3 Show alone she held at 2–4 mentions an hour through August, then fell in September and October.</p>
-      <div class="legend"><span><i style="background:var(--ethan)"></i>Said by Ethan</span><span><i style="background:var(--others)"></i>Said by someone else</span></div>
+      <h2>Times per hour of show, by month</h2>
+      <p class="sub">Per hour, so that months with more or longer episodes don't look bigger. Ethan said Tamara's name more from January to April, then Hila's in most months after. By October he said "Tamara" only about once every 5 hours.</p>
       <div id="monthly"></div>
     </div>
 
-    <div class="panel" id="sec-rank">
-      <h2>Her rank among the 17 names</h2>
-      <p class="sub">Rank by mentions from all speakers, each month. 1 is the most-mentioned name.</p>
-      <div id="rank"></div>
-    </div>
-
-    <div class="panel" id="sec-position">
-      <h2>Where in the episode she comes up</h2>
-      <p class="sub">Each episode split into ten equal slices. The first and last tenths have about twice as many mentions as the middle.</p>
+    <div class="panel wide" id="sec-position">
+      <h2>Where in the episode he says it</h2>
+      <p class="sub">Each episode split into ten equal slices. Both names come up most in the opening tenth. Tamara also picks up again in the last fifth of the episode. Hila doesn't.</p>
       <div id="position"></div>
     </div>
 
+    <div class="panel wide" id="sec-first">
+      <h2>How far into the show he first says each name</h2>
+      <p class="sub">Of the episodes where Ethan says each name, the share where he has said it by each point in the show. Hila comes up faster: he says her name in the first 10 minutes of 36 episodes, against 25 for Tamara. Half the time he's said "Hila" by 17 minutes in and "Tamara" by 21. Ads at the start of the audio can shift these times by a few minutes.</p>
+      <div id="first"></div>
+    </div>
+
     <div class="panel wide" id="sec-strip">
-      <h2>Every episode of 2026</h2>
-      <p class="sub">One column per episode, in date order. Hover over a column for the title. 44 of the 183 episodes never mention her, and 41 of those are After Dark.</p>
+      <h2>Per episode breakdown</h2>
+      <p class="sub">One column per episode in date order: Tamara above the line, Hila below. Hover over a column for the title and both counts.</p>
       <div id="strip"></div>
     </div>
 
-    <div class="panel" id="sec-topeps">
-      <h2>Episodes with the most Tamara</h2>
-      <div id="topeps"></div>
+    <div class="panel wide" id="sec-topeps">
+      <h2>Episodes where he said each name most</h2>
+      <div class="pair">
+        <div><h3 class="who"><i style="background:var(--tam)"></i>Tamara</h3><div id="top-tam"></div></div>
+        <div><h3 class="who"><i style="background:var(--hila)"></i>Hila</h3><div id="top-hila"></div></div>
+      </div>
     </div>
 
-    <div class="panel" id="sec-shows">
-      <h2>H3 Show vs. After Dark</h2>
-      <p class="sub">Mentions per hour for each kind of episode, and how many of those episodes mention her at all.</p>
-      <div id="shows"></div>
-    </div>
-
-    <div class="panel" id="sec-nearby">
-      <h2>Who comes up around her more than usual</h2>
-      <p class="sub">How much more often each name is said within 30 seconds of "Tamara" than it is at a random moment in the show. 1× means no more than chance. Raw counts would mostly rank whoever is mentioned most overall.</p>
+    <div class="panel wide" id="sec-nearby">
+      <h2>Who he names around them more than usual</h2>
+      <p class="sub">How much more often Ethan says each name within 30 seconds of saying "Tamara" or "Hila" than at a random moment in his shows. 1× means no more than chance. They come up around each other at the same rate, 4.7×. Morgan is by far the most likely name near Tamara. His own name ranks high near Hila because he often reads aloud articles and legal filings that name "Ethan and Hila" together.</p>
       <div id="nearby"></div>
-      <p class="excluded"><b>Names left out:</b> Love (5 times near her), Avery (7), Nathan (1) and Blizzardwolfy (0). With fewer than 20 nearby mentions, one busy segment could swing the ratio a lot, so it wouldn't mean much.</p>
+      <p class="excluded"><b>Names left out:</b> any name Ethan said fewer than 10 times near both of them (Galya, Love, Nathan, Avery and Blizzardwolfy). With so few, one busy segment could swing the ratio a lot. A name shown with no bar for one person fell under 10 for that person.</p>
     </div>
 
-    <div class="panel" id="sec-words">
-      <h2>Words said in the same sentence</h2>
-      <p class="sub">The most common words in the sentence around her name, leaving out filler words and names. Most come from Super Chats read on air: viewers send her shout-outs and ask her to add their birthday to the show's list.</p>
-      <div id="words"></div>
-      <p class="excluded"><b>Words left out:</b> people's names (Dan 19 times, Nate 16, Lena 14, Ethan 13, David 12), because the chart above covers who comes up around her. Also "love" (38): most of those were the crew member Love ("Tamara and Love were live") or Super Chat sign-offs ("love from Canada"), not anyone saying they love her. Filler words such as "like", "just" and "really" are left out too.</p>
+    <div class="panel wide" id="sec-words">
+      <h2>Words he says in the same sentence</h2>
+      <p class="sub">The most common words in the sentence around each name. With Tamara, the top word by far is "thank" (17 times). With Hila, family words show up: "mom", "wife", "beautiful". Counts are small, so treat these as hints.</p>
+      <div class="pair">
+        <div><h3 class="who"><i style="background:var(--tam)"></i>Tamara</h3><div id="words-tam"></div></div>
+        <div><h3 class="who"><i style="background:var(--hila)"></i>Hila</h3><div id="words-hila"></div></div>
+      </div>
+      <p class="excluded"><b>Words left out:</b> people's names, because the chart above covers who comes up around them, and filler words such as "like", "just", "something" and "wait".</p>
+    </div>
+
+    <div class="panel wide" id="sec-chat">
+      <h2>Times each name comes up in a Super Chat</h2>
+      <p class="sub">Mentions with signs of a Super Chat being read on air within 8 seconds ("super chat", a dollar amount, "shout out" or "birthday"), split by whether Ethan or someone from the crew read it. Viewers bring up Tamara about twice as often as Hila, often asking her to add a birthday to the show's list. The crew reads most of them.</p>
+      <div id="chat"></div>
     </div>
 
     <div class="panel wide" id="sec-bookends">
-      <h2>First and last mention of the year</h2>
+      <h2>First and last time he said each this year</h2>
       <div class="bookends" id="bookends"></div>
     </div>
-
-    <div class="panel wide" id="sec-quotes">
-      <h2>What people say about her</h2>
-      <p class="sub">A random sample of the sentences her name appears in, as Whisper transcribed them.</p>
-      <ul class="quotes" id="quotes"></ul>
     </div>
   </section>
 
@@ -180,17 +203,17 @@ svg .grp:hover .mark { opacity: 1; }
     <h2 id="acc-h">How accurate is this?</h2>
     <p class="sub">Random clips were pulled from the data and checked by ear.</p>
     <div class="acc">
-      <div><b>96%</b><span class="k">Name heard correctly</span><span>25 of 26 clips really had the name the transcript said.</span></div>
+      <div><b>96%</b><span class="k">Name heard correctly</span><span>25 of 26 clips really had the name the transcript said, including all 3 Tamara and all 3 Hila clips checked.</span></div>
       <div><b>100%</b><span class="k">Ethan vs. someone else</span><span>41 of 41 clips were sorted correctly. With a sample this size, the true rate is at least 91% (95% confidence).</span></div>
-      <div><b>±10%</b><span class="k">Ethan-only counts</span><span>How much the "said by Ethan" numbers shift when the voice match is made stricter or looser.</span></div>
+      <div><b>348–387 · 335–366</b><span class="k">Ranges for the two totals</span><span>How much Ethan's full-year totals for Tamara (363) and Hila (350) shift when the voice match is made stricter or looser. Those totals include 2 After Dark mentions each, which this page leaves out. The ranges overlap, so the two are effectively tied.</span></div>
     </div>
-    <p class="excluded">The count matches the word "Tamara" wherever it was spoken, so it could include other Tamaras, though the spot checks found almost none. The newest episode in the feed is from Oct 21, 2026.</p>
+    <p class="excluded">The counts match the words "Tamara" and "Hila" wherever Ethan said them, so they could include other people with those names, though spot checks found almost none. An early test run gave Whisper a list of names as a hint, which made it write names for similar-sounding words; this data comes from a run without that hint. The newest episode in the feed is from Oct 21, 2026.</p>
   </section>
 </div>
 <div class="tip" id="tip" hidden></div>
 
 <script>
-const D = {"episodes":[{"date":"2026-01-20","title":"Everything Is Changing... - H3 Show #224","show":"H3 Show","hours":3.79,"n":19,"ethan":6},{"date":"2026-01-22","title":"Confronting My Biggest Hater In Person - H3 Show #225","show":"H3 Show","hours":3.46,"n":6,"ethan":2},{"date":"2026-01-24","title":"The Marvel Rivals Situation Is Inexcusable - H3 Show #226","show":"H3 Show","hours":3.82,"n":6,"ethan":5},{"date":"2026-01-27","title":"America is F*&KED - H3 Show #227","show":"H3 Show","hours":3.9,"n":7,"ethan":6},{"date":"2026-01-29","title":"Trisha Paytas Is My Favorite Zionist - H3 Show #228","show":"H3 Show","hours":3.5,"n":19,"ethan":8},{"date":"2026-01-30","title":"Olivia Explains Beckham Drama To Room Full Of Haters - H3 Show #229","show":"H3 Show","hours":3.37,"n":26,"ethan":11},{"date":"2026-02-05","title":"My Friend Is In The Epstein Files - H3 Show #230","show":"H3 Show","hours":3.76,"n":9,"ethan":4},{"date":"2026-02-05","title":"I was on Piers Morgan, James Charles Billboard Contest Winner! - H3 Show #231","show":"H3 Show","hours":3.43,"n":8,"ethan":8},{"date":"2026-02-07","title":"Tamara & Lena Explain Taylor Swift, Blake Lively & Baldoni Leaked Text - H3 Show #232","show":"H3 Show","hours":4.29,"n":14,"ethan":7},{"date":"2026-02-10","title":"Super Bowl Drama, Denims & Emiru Drama - H3 Show #233","show":"H3 Show","hours":4.66,"n":7,"ethan":4},{"date":"2026-02-17","title":"The James Charles Billboard Was REMOVED - Time For War - H3 Show #235","show":"H3 Show","hours":4.11,"n":15,"ethan":11},{"date":"2026-02-19","title":"We Solved The Billboard Mystery. James Charles Made a Huge Mistake - H3 Show #236","show":"H3 Show","hours":4.28,"n":2,"ethan":1},{"date":"2026-02-21","title":"Mind Blowing Conspiracy Theories With The H3 Crew - H3 Show #237","show":"H3 Show","hours":3.96,"n":10,"ethan":3},{"date":"2026-02-23","title":"Massive Tourettes Drama & Looksmaxxing Drama- H3 Show #238","show":"H3 Show","hours":3.91,"n":6,"ethan":3},{"date":"2026-02-26","title":"i cant stop crying... - H3 Show #239","show":"H3 Show","hours":3.44,"n":26,"ethan":9},{"date":"2026-02-27","title":"Clintons Testify on Epstein, Selena Gomez Husband\u2019s Dirty Feet - H3 Show #240","show":"H3 Show","hours":4.1,"n":6,"ethan":2},{"date":"2026-03-03","title":"The War - H3 Show #241","show":"H3 Show","hours":4.0,"n":6,"ethan":0},{"date":"2026-03-04","title":"Jim Carrey Is A Clone - CONSPIRACY REVIEW - H3 Show #242","show":"H3 Show","hours":3.77,"n":21,"ethan":6},{"date":"2026-03-06","title":"Room Full of Boomers Reviews Mean Girl For The First Time - H3 Show #243","show":"H3 Show","hours":3.5,"n":9,"ethan":2},{"date":"2026-03-09","title":"Everyone Is Turning On Timoth\u00e9e Chalamet - H3 Show #244","show":"H3 Show","hours":3.96,"n":6,"ethan":4},{"date":"2026-03-11","title":"Anisa Returns To Streaming DISASTER, idubbbz PANICS - H3 Show #245","show":"H3 Show","hours":3.75,"n":10,"ethan":3},{"date":"2026-03-13","title":"Manosphere Civil War: \"He's Gay!\" \"He's a Jew!\"","show":"Other","hours":4.14,"n":3,"ethan":2},{"date":"2026-03-17","title":"THE 2026 SUBATHON ST. PATRICKS DAY SPECTACULAR!!!","show":"Other","hours":7.27,"n":66,"ethan":29},{"date":"2026-03-18","title":"I have bad news.","show":"Other","hours":3.74,"n":19,"ethan":3},{"date":"2026-03-20","title":"Bachelorette Cancelled Amid Insane Scandal - H3 Show #248","show":"H3 Show","hours":4.3,"n":2,"ethan":1},{"date":"2026-03-21","title":"Another Duggar Arrested (Disturbing) - H3 After Dark #28","show":"After Dark","hours":2.53,"n":0,"ethan":0},{"date":"2026-03-23","title":"The Chappell Roan Situation Is Bizarre - H3 Show #249","show":"H3 Show","hours":4.2,"n":10,"ethan":5},{"date":"2026-03-24","title":"The Hasan Cuba Trip - H3 After Dark #29","show":"After Dark","hours":2.93,"n":0,"ethan":0},{"date":"2026-03-24","title":"Afroman Defamation Trial Deep Dive - H3 After Dark #30","show":"After Dark","hours":3.48,"n":0,"ethan":0},{"date":"2026-03-25","title":"Guided Mediation With Trisha Paytas - H3 Show #250","show":"H3 Show","hours":3.92,"n":8,"ethan":6},{"date":"2026-03-26","title":"WNBA Dating Drama (Dijonai Carrington & Jackie Young) - H3 After Dark #31","show":"After Dark","hours":3.59,"n":0,"ethan":0},{"date":"2026-03-27","title":"Betting My $15,000 Watch - H3 Show #251","show":"H3 Show","hours":4.1,"n":16,"ethan":5},{"date":"2026-03-28","title":"Clavicular Shoots An Alligator & Gets Arrested - H3 After Dark #32","show":"After Dark","hours":3.02,"n":0,"ethan":0},{"date":"2026-03-30","title":"Criminals Steal Truck Carrying 12 Tons of KitKat - H3 After Dark #33","show":"After Dark","hours":3.3,"n":0,"ethan":0},{"date":"2026-03-31","title":"Gerhardt Konig Murder Trial Wife's Shocking Survival Story - H3 After Dark #34","show":"After Dark","hours":2.97,"n":1,"ethan":0},{"date":"2026-04-01","title":"Trisha Attacks Hila\u2019s Mom - H3 Show #252","show":"H3 Show","hours":4.33,"n":13,"ethan":5},{"date":"2026-04-02","title":"Island Boy Starts Crying & Storms Off Set - H3 After Dark #35","show":"After Dark","hours":2.93,"n":0,"ethan":0},{"date":"2026-04-04","title":"Nelk's Messy Break Up, New Baldoni Drama, Manosphere Dork Choked Out - H3 Show #253","show":"H3 Show","hours":4.29,"n":11,"ethan":4},{"date":"2026-04-06","title":"Andrew Tate Crashes Out On Stream (He's Depressed, He's Scared, He's Lonely) - H3 Show #254","show":"H3 Show","hours":3.88,"n":11,"ethan":6},{"date":"2026-04-07","title":"Noah Beck Sister Faces Grooming Allegations - H3 After Dark #37","show":"After Dark","hours":3.33,"n":0,"ethan":0},{"date":"2026-04-07","title":"Cheating Husband Caught on TikTok - H3 After Dark #36","show":"After Dark","hours":2.35,"n":0,"ethan":0},{"date":"2026-04-07","title":"Galya Reads Our Birth Charts! (Astrology Special) - H3 After Dark #38","show":"After Dark","hours":3.81,"n":4,"ethan":0},{"date":"2026-04-08","title":"I Am Suing Noah Samsen - H3 Show #255","show":"H3 Show","hours":3.77,"n":1,"ethan":0},{"date":"2026-04-09","title":"Rapper Offset Shot Outside Florida Casino & Cardi B Responds - H3 After Dark #39","show":"After Dark","hours":3.61,"n":1,"ethan":0},{"date":"2026-04-10","title":"Trisha Paytas\u2019 New Family Channel Is Concerning - H3 Show #256","show":"H3 Show","hours":3.53,"n":13,"ethan":4},{"date":"2026-04-11","title":"Colleen Ballinger is Homeless - H3 After Dark #40","show":"After Dark","hours":3.47,"n":1,"ethan":0},{"date":"2026-04-13","title":"Trump Is The Antichrist & James Charles Ruins Coachella - H3 Show #257","show":"H3 Show","hours":4.0,"n":8,"ethan":4},{"date":"2026-04-14","title":"Alix Earle vs Alex Cooper Feud ft. Morgan! - H3 After Dark #42","show":"After Dark","hours":3.31,"n":0,"ethan":0},{"date":"2026-04-14","title":"The Sykkuno Cheating Situation - H3 After Dark #41","show":"After Dark","hours":3.39,"n":0,"ethan":0},{"date":"2026-04-15","title":"AI Companies Stole Our Content. I'm Taking Them to Court.","show":"Other","hours":4.34,"n":6,"ethan":1},{"date":"2026-04-16","title":"The Clavicular Over Dose Is Serious, Sneako Attacked on The Street - H3 After Dark #43","show":"After Dark","hours":2.88,"n":7,"ethan":1},{"date":"2026-04-18","title":"The Quartering Is A Low IQ Inbred Loser - H3 Show #259","show":"H3 Show","hours":4.55,"n":37,"ethan":15},{"date":"2026-04-18","title":"Boys Night Ft. Harley, AB & David! - H3 After Dark #44","show":"After Dark","hours":3.11,"n":1,"ethan":0},{"date":"2026-04-20","title":"Trisha Paytas Doesn\u2019t Want You To See This Video - H3 Show #260","show":"H3 Show","hours":3.72,"n":18,"ethan":6},{"date":"2026-04-21","title":"Johnny Somali is Going to Prison For a Long Time - H3 After Dark #45","show":"After Dark","hours":3.4,"n":6,"ethan":0},{"date":"2026-04-22","title":"Is Trisha Paytas Trying To Take Our Subreddit Down & Sykkuno Situation Gets Worse... - H3 Show #261","show":"H3 Show","hours":4.02,"n":14,"ethan":8},{"date":"2026-04-23","title":"Disturbing Global SA Network Uncovered: \u201c62 million views\u201d - H3 After Dark #46","show":"After Dark","hours":2.74,"n":0,"ethan":0},{"date":"2026-04-24","title":"This Lawsuit Could End MrBeast's Career - H3 Show #262","show":"H3 Show","hours":3.81,"n":18,"ethan":7},{"date":"2026-04-25","title":"Playing Overcooked & Ramen Taste Test - H3 After Dark #47","show":"After Dark","hours":2.99,"n":1,"ethan":0},{"date":"2026-04-27","title":"Someone Tried To Kill Trump Again - H3 Show #263.mp4","show":"H3 Show","hours":3.57,"n":4,"ethan":2},{"date":"2026-04-28","title":"Megan Thee Stallion Dumps Cheater Klay Thompson - H3 After Dark #48","show":"After Dark","hours":3.74,"n":0,"ethan":0},{"date":"2026-04-29","title":"Trisha HATES Moses\u2019 Cooking & Michael Jackson Movie Review - H3 Show #264","show":"H3 Show","hours":4.03,"n":13,"ethan":5},{"date":"2026-04-30","title":"Hasan DRAGGED for Pragmata Comments - H3 After Dark #50","show":"After Dark","hours":3.21,"n":0,"ethan":0},{"date":"2026-05-01","title":"H3 is closing down","show":"Other","hours":4.13,"n":8,"ethan":0},{"date":"2026-05-04","title":"Huge Legal Victory Against Reddit Mods - H3 Show #266","show":"H3 Show","hours":4.09,"n":7,"ethan":4},{"date":"2026-05-05","title":"Britney Spears Pleads Guilty in DUI Case - H3 After Dark #52","show":"After Dark","hours":3.33,"n":2,"ethan":0},{"date":"2026-05-06","title":"The D4VD Case Keeps Getting Worse (Full Breakdown) H3 After Dark #53","show":"After Dark","hours":2.75,"n":1,"ethan":0},{"date":"2026-05-06","title":"we\u2019re all gonna die - H3 Show #267","show":"H3 Show","hours":4.23,"n":8,"ethan":3},{"date":"2026-05-08","title":"She RUINED His Career??? (Key & Peele Breakup Explained) - H3 After Dark #55","show":"After Dark","hours":2.74,"n":1,"ethan":0},{"date":"2026-05-11","title":"Marjorie Taylor Greene vs AOC: The Leftist Meltdown Explained - H3 After Dark #56","show":"After Dark","hours":3.76,"n":8,"ethan":0},{"date":"2026-05-12","title":"James Charles Is Finally Getting Cancelled - H3 Show #268","show":"H3 Show","hours":3.72,"n":8,"ethan":2},{"date":"2026-05-12","title":"Clavicular Might Go To Jail For This - H3 After Dark #54","show":"After Dark","hours":2.27,"n":0,"ethan":0},{"date":"2026-05-13","title":"The Trisha Paytas Situation","show":"Other","hours":2.89,"n":7,"ethan":0},{"date":"2026-05-15","title":"I'm Squashing The Beef With iDubbbz - H3 Show #270","show":"H3 Show","hours":4.35,"n":7,"ethan":2},{"date":"2026-05-18","title":"Kouri Richins Sentenced To Life Without Parole - H3 After Dark #57","show":"After Dark","hours":3.25,"n":10,"ethan":0},{"date":"2026-05-18","title":"The Crew Are Lost In The Woods So We Are Doing A Bread Tierlist - H3 After Dark #58","show":"After Dark","hours":3.41,"n":6,"ethan":0},{"date":"2026-05-19","title":"Swipe Right or Left: We Rate Your Dating Profiles - H3 After Dark #59","show":"After Dark","hours":3.86,"n":0,"ethan":0},{"date":"2026-05-20","title":"James Charles Can\u2019t Escape His Past & Ned Fulmer\u2019s Shameless Grift - H3 Show #271","show":"H3 Show","hours":3.56,"n":6,"ethan":2},{"date":"2026-05-21","title":"addressing the controversy...","show":"Other","hours":2.69,"n":1,"ethan":0},{"date":"2026-05-22","title":"i need your help","show":"Other","hours":3.83,"n":8,"ethan":3},{"date":"2026-05-23","title":"Racist Streamer Chud The Builder Facing 60 Years in Prison - H3 After Dark #61","show":"After Dark","hours":2.43,"n":0,"ethan":0},{"date":"2026-05-26","title":"Mackenzie Shirilla EXCLUSIVE: Davion's Friend DM'ed Us - H3 After Dark #62","show":"After Dark","hours":3.43,"n":2,"ethan":0},{"date":"2026-05-27","title":"JAMES CHARLE'S DID IT AGAIN, Britney Spears' DUI Bodycam Footage - H3 Show #273","show":"H3 Show","hours":4.13,"n":11,"ethan":5},{"date":"2026-05-28","title":"The Steroids Olympics Was a Total DISASTER (Enchanced Games) - H3 After Dark #63","show":"After Dark","hours":3.02,"n":0,"ethan":0},{"date":"2026-05-29","title":"Reckless Ben & The $200k Lego Theft - H3 Show #274","show":"H3 Show","hours":3.68,"n":1,"ethan":1},{"date":"2026-05-30","title":"Asmongold definitely isn\u2019t gay - H3 After Dark #64","show":"After Dark","hours":2.84,"n":3,"ethan":0},{"date":"2026-06-01","title":"Hasan Banned from UK, Lolcow's Show Ending Fallout - H3 Show #275","show":"H3 Show","hours":3.85,"n":3,"ethan":2},{"date":"2026-06-02","title":"Graham Platner Deep Dive (Maine Senate Primary) - H3 After Dark #66","show":"After Dark","hours":3.3,"n":1,"ethan":0},{"date":"2026-06-02","title":"This YouTube Prankster Went Too Far - H3 After Dark #65","show":"After Dark","hours":2.49,"n":0,"ethan":0},{"date":"2026-06-03","title":"I Have To Talk About The Asmongold Situation - H3 Show #276","show":"H3 Show","hours":3.75,"n":4,"ethan":1},{"date":"2026-06-04","title":"Clavicular Got A Nose Job on Stream - H3 After Dark #67","show":"After Dark","hours":2.86,"n":0,"ethan":0},{"date":"2026-06-05","title":"Sykkuno Returns, Reckless Ben Stunning Update - H3 Show #277","show":"H3 Show","hours":3.6,"n":7,"ethan":3},{"date":"2026-06-06","title":"\u2018Off Campus\u2019 Star Mika Abdalla Dumps Jake Short After 5 Years - H3 After Dark #68","show":"After Dark","hours":3.49,"n":5,"ethan":0},{"date":"2026-06-08","title":"Insane Mrbeast Leaks & Exclusive Reckless Ben Updates! - H3 Show #278","show":"H3 Show","hours":4.07,"n":22,"ethan":5},{"date":"2026-06-09","title":"Karen Read's Explosive Lawsuit Against Cops (Full Case Breakdown & Updates) - H3 After Dark #70","show":"After Dark","hours":3.79,"n":2,"ethan":0},{"date":"2026-06-09","title":"Trump Just RUINED The Knicks Game Parties - H3 After Dark #69","show":"After Dark","hours":2.83,"n":3,"ethan":0},{"date":"2026-06-11","title":"Explaining My Lawsuit Against iDubbbz - H3 Show #279","show":"H3 Show","hours":3.69,"n":3,"ethan":1},{"date":"2026-06-11","title":"Karen Read Trial Juror Calls In - H3 After Dark #71","show":"After Dark","hours":2.86,"n":1,"ethan":0},{"date":"2026-06-12","title":"Responding To MoistCr1TiKaL - H3 Show #280","show":"H3 Show","hours":3.85,"n":3,"ethan":0},{"date":"2026-06-13","title":"Taylor Swift Wedding Rumors & Rating Fan Dating Profiles - H3 After Dark #72","show":"After Dark","hours":3.39,"n":0,"ethan":0},{"date":"2026-06-15","title":"Remembering Oliver Tree - H3 Show #281","show":"H3 Show","hours":4.54,"n":9,"ethan":2},{"date":"2026-06-16","title":"Nostalgia Night: Watching Old YouTube Classics! - H3 After Dark #73","show":"After Dark","hours":1.52,"n":0,"ethan":0},{"date":"2026-06-16","title":"Europeans Go CRAZY for American Foods (World Cup) - H3 After Dark #74","show":"After Dark","hours":3.45,"n":7,"ethan":0},{"date":"2026-06-17","title":"I'm Dropping The Lawsuit - H3 Show #282","show":"H3 Show","hours":3.59,"n":2,"ethan":0},{"date":"2026-06-18","title":"The Keke Palmer & Sean Evans Rumors Heat Up - H3 After Dark #75","show":"After Dark","hours":3.11,"n":3,"ethan":0},{"date":"2026-06-19","title":"We're Moving! - H3 Show #283","show":"H3 Show","hours":4.28,"n":19,"ethan":8},{"date":"2026-06-20","title":"Our Last Episode!","show":"Other","hours":2.35,"n":7,"ethan":0},{"date":"2026-07-14","title":"Charlie Kirk Murder Trial: Tyler Robinson's Ex Testifies - H3 After Dark #77","show":"After Dark","hours":3.48,"n":4,"ethan":0},{"date":"2026-07-14","title":"Revealing Our $600k Studio - H3 Show #284","show":"H3 Show","hours":4.23,"n":9,"ethan":7},{"date":"2026-07-16","title":"Huge Love Island Scandal, Connor Murphy Death Scandal - H3 Show #285","show":"H3 Show","hours":4.68,"n":5,"ethan":4},{"date":"2026-07-18","title":"Trying The Viral Sprite Challenge - H3 After Dark #78","show":"After Dark","hours":2.49,"n":0,"ethan":0},{"date":"2026-07-20","title":"Tate Brothers Arrested w/ Disturbing New Charges - H3 Show #287","show":"H3 Show","hours":3.91,"n":5,"ethan":1},{"date":"2026-07-20","title":"These Changes Have Ruined Me - H3 Show #286","show":"H3 Show","hours":3.7,"n":2,"ethan":1},{"date":"2026-07-21","title":"Murdaugh Murders: Deep Dive & Latest News ft. Ethan - H3 After Dark #79","show":"After Dark","hours":2.75,"n":1,"ethan":0},{"date":"2026-07-22","title":"Reckless Ben's Life Is In Danger - H3 Show #288","show":"H3 Show","hours":4.06,"n":16,"ethan":2},{"date":"2026-07-27","title":"I Hosted Oliver Tree's Memorial - H3 Show #289","show":"H3 Show","hours":3.87,"n":3,"ethan":2},{"date":"2026-07-28","title":"Hasan Sicced His Audience On David Pakman For Making Fun Of Him - H3 After Dark #80","show":"After Dark","hours":2.7,"n":1,"ethan":0},{"date":"2026-07-28","title":"D4vd Trial: Somehow Worse Than We Thought (Shocking Updates) - H3 After Dark #82","show":"After Dark","hours":1.15,"n":0,"ethan":0},{"date":"2026-07-28","title":"The JiDion Situation - H3 After Dark #81","show":"After Dark","hours":3.68,"n":0,"ethan":0},{"date":"2026-07-29","title":"Jared Leto Accused By 9 Underaged Girls - H3 Show #290","show":"H3 Show","hours":3.61,"n":13,"ethan":9},{"date":"2026-07-30","title":"HARLEY IS BACK FROM SHAMBHALA - H3 After Dark #83","show":"After Dark","hours":3.14,"n":1,"ethan":0},{"date":"2026-07-31","title":"I Sent 12,000 Postcards to James Charles' Neighbors - H3 Show #291","show":"H3 Show","hours":3.99,"n":18,"ethan":8},{"date":"2026-08-01","title":"Is Hank Green Quitting The Internet? - H3 After Dark #84","show":"After Dark","hours":2.68,"n":0,"ethan":0},{"date":"2026-08-03","title":"Andrew Tate Sent Me A Death Threat - H3 Show #292","show":"H3 Show","hours":3.83,"n":8,"ethan":3},{"date":"2026-08-04","title":"The Australian Mushroom Murders - H3 After Dark #85","show":"After Dark","hours":3.51,"n":2,"ethan":1},{"date":"2026-08-05","title":"Perez Hilton's Disturbing TikTok Livestream - H3 Show #293","show":"H3 Show","hours":3.98,"n":9,"ethan":3},{"date":"2026-08-06","title":"David Makes Us Laugh\u2026 Or Else - H3 After Dark #86","show":"After Dark","hours":2.33,"n":1,"ethan":0},{"date":"2026-08-07","title":"The Asmongold Situation Is Insane - H3 Show #294","show":"H3 Show","hours":3.84,"n":2,"ethan":1},{"date":"2026-08-08","title":"Rating Fans Dating Profiles - H3 After Dark #87","show":"After Dark","hours":3.05,"n":1,"ethan":0},{"date":"2026-08-11","title":"Sara Gilson: TikToker Murdered After Accusing Husband of CSA - H3 After Dark #88","show":"After Dark","hours":2.48,"n":0,"ethan":0},{"date":"2026-08-12","title":"What's Going On With Ariana Grande! ft Olivia - H3 Show #295","show":"H3 Show","hours":2.4,"n":5,"ethan":2},{"date":"2026-08-13","title":"David's Bachelor Party (Boys Only)!!! - H3 After Dark #89","show":"After Dark","hours":2.82,"n":20,"ethan":0},{"date":"2026-08-14","title":"Mike Clum Breaks Down His EDP Documentary - H3 Show #296","show":"H3 Show","hours":3.48,"n":4,"ethan":2},{"date":"2026-08-15","title":"Natalie Portman EXPOSED in New Book - H3 After Dark #90","show":"After Dark","hours":3.03,"n":0,"ethan":0},{"date":"2026-08-17","title":"Selena Gomez & Her Mom Accused Of Fraud - H3 Show #297","show":"H3 Show","hours":3.72,"n":17,"ethan":6},{"date":"2026-08-18","title":"Dan Explains Warhammer To Us - H3 After Dark #91","show":"After Dark","hours":3.25,"n":0,"ethan":0},{"date":"2026-08-19","title":"The Disneyland Stalker Who Went Viral - H3 Show #298","show":"H3 Show","hours":3.06,"n":7,"ethan":3},{"date":"2026-08-20","title":"What Happened To Hayden Panettiere? - H3 After Dark #92","show":"After Dark","hours":2.17,"n":1,"ethan":0},{"date":"2026-08-25","title":"James Charles Talking To Another 16 Year Old - H3 Show #299","show":"H3 Show","hours":3.91,"n":20,"ethan":9},{"date":"2026-08-25","title":"BROKEN INTERNET - PLEASE IGNORE - H3 After Dark #93","show":"After Dark","hours":0.83,"n":0,"ethan":0},{"date":"2026-08-27","title":"Her Husband Cheated On Her With Her Best Friend - H3 Show #300","show":"H3 Show","hours":3.38,"n":9,"ethan":3},{"date":"2026-08-27","title":"Rolling Stone Exposes Reggie Watts - H3 After Dark #94","show":"After Dark","hours":2.68,"n":0,"ethan":0},{"date":"2026-08-28","title":"Aba Exposed As a Massive Creep - H3 Show #301","show":"H3 Show","hours":4.52,"n":19,"ethan":6},{"date":"2026-08-29","title":"The Callaway Golf Controversy Is Awful - H3 After Dark #95","show":"After Dark","hours":2.7,"n":0,"ethan":0},{"date":"2026-08-31","title":"Fake NFL Player Scams Millions in Bizzare Swindle That's Both Funny & Shocking - H3 Show #302","show":"H3 Show","hours":4.0,"n":7,"ethan":2},{"date":"2026-09-01","title":"Does South Korea Have a New Serial Killer? (Jeju Island Murders) - H3 After Dark #96","show":"After Dark","hours":2.72,"n":2,"ethan":0},{"date":"2026-09-04","title":"Markiplier\u2019s $20 Million GoPro Scandal - H3 Show #303","show":"H3 Show","hours":4.0,"n":9,"ethan":4},{"date":"2026-09-05","title":"Feminist Forced To Name 100 Men - H3 After Dark #97","show":"After Dark","hours":2.87,"n":1,"ethan":0},{"date":"2026-09-08","title":"MikeFromPA Unbanned On Twitch ft. Hutch - H3 After Dark #98","show":"After Dark","hours":3.17,"n":0,"ethan":0},{"date":"2026-09-09","title":"Hunter Biden Launches Crypto Meme Coin After Stealing Channel 5 Email List - H3 Show #304","show":"H3 Show","hours":3.88,"n":4,"ethan":0},{"date":"2026-09-10","title":"Jack Doherty Arrested For Domestic Battery - H3 After Dark #99","show":"After Dark","hours":2.87,"n":3,"ethan":0},{"date":"2026-09-11","title":"The Trumpet Guy Interview  \"You're Nothing!\" - H3 Show #305","show":"H3 Show","hours":3.72,"n":4,"ethan":0},{"date":"2026-09-12","title":"Our 100th Episode & Playing RV There Yet? - H3 After Dark #100","show":"After Dark","hours":2.8,"n":1,"ethan":0},{"date":"2026-09-14","title":"Rosanna Pansino Files Domestic Violence Restraining Order Against Boyfriend - H3 Show #306","show":"H3 Show","hours":3.6,"n":6,"ethan":0},{"date":"2026-09-15","title":"The Emmys! The Winners, Losers & Fashion - H3 After Dark #101","show":"After Dark","hours":3.07,"n":4,"ethan":0},{"date":"2026-09-17","title":"The Kevin Langue Drama Is Insane - H3 After Dark #102","show":"After Dark","hours":3.06,"n":2,"ethan":0},{"date":"2026-09-17","title":"Nicol Concilio Confronts Rich Lux On His Bullying - H3 Show #307","show":"H3 Show","hours":3.79,"n":7,"ethan":4},{"date":"2026-09-19","title":"She's Had Enough: Ukrainian Refugee GOES OFF On Hasan Piker - H3 After Dark #103","show":"After Dark","hours":3.43,"n":0,"ethan":0},{"date":"2026-09-19","title":"Getting Drunk & Playing Games For Oktoberfest - H3 Show #308","show":"H3 Show","hours":3.64,"n":10,"ethan":3},{"date":"2026-09-22","title":"Lauren Boebert Paid $200k To Keep Her Gay Secret Quiet - H3 After Dark #104","show":"After Dark","hours":2.99,"n":0,"ethan":0},{"date":"2026-09-23","title":"Channing Tatum Caught Trolling Ex-Girlfriend From A Burner Account - H3 Show #309","show":"H3 Show","hours":3.93,"n":6,"ethan":2},{"date":"2026-09-24","title":"Clavicular charged with felony SA - H3 After Dark #105","show":"After Dark","hours":2.78,"n":0,"ethan":0},{"date":"2026-09-25","title":"Content Court: Candace Owens - H3 Show #310","show":"H3 Show","hours":4.36,"n":1,"ethan":0},{"date":"2026-09-26","title":"The Most Cringe Murder Trial Ever: Caleb Flynn - H3 After Dark #106","show":"After Dark","hours":1.91,"n":0,"ethan":0},{"date":"2026-09-28","title":"The Taylor Swift & Chris Hansen Situation Is Crazy - H3 Show #311","show":"H3 Show","hours":4.11,"n":1,"ethan":1},{"date":"2026-09-29","title":"Cornell Scandal: New Lawsuit Exposes SA Cover-Up - H3 After Dark #107","show":"After Dark","hours":3.37,"n":0,"ethan":0},{"date":"2026-09-30","title":"EMERGENCY EPISODE: Candace Owens is Gay - Revealed in Massive Investigation - H3 Show #312","show":"H3 Show","hours":3.79,"n":3,"ethan":0},{"date":"2026-10-01","title":"The Pettiest Fitness Beef Goes Viral (ScottyKFitness & IronSanctuary) - H3 After Dark #108","show":"After Dark","hours":3.13,"n":1,"ethan":0},{"date":"2026-10-02","title":"Gypsy-Rose Blanchard\u2019s Fiance\u2019s Mysterious Death - H3 After Dark #109","show":"After Dark","hours":1.99,"n":1,"ethan":0},{"date":"2026-10-02","title":"Confronting Howie Mandel About His Hand Job Scandal - H3 Show #313","show":"H3 Show","hours":2.53,"n":0,"ethan":0},{"date":"2026-10-05","title":"Tom Schwartz - H3 Show #314","show":"H3 Show","hours":3.69,"n":3,"ethan":2},{"date":"2026-10-06","title":"We Interviewed an H3 Snark Moderator","show":"Other","hours":3.82,"n":0,"ethan":0},{"date":"2026-10-07","title":"Brittany Broski Cheating Scandal Explained - H3 Show #315","show":"H3 Show","hours":3.13,"n":1,"ethan":0},{"date":"2026-10-08","title":"Ranking Every Horror Movie Ever - H3 After Dark #111","show":"After Dark","hours":2.69,"n":4,"ethan":0},{"date":"2026-10-09","title":"I Watched Halloween For The 1st Time & I Have a Lot To Say - H3 Show #316","show":"H3 Show","hours":4.03,"n":5,"ethan":0},{"date":"2026-10-13","title":"Selma Blair Bites Flight Attendant & Gets Kicked Off Plane - H3 After Dark #112","show":"After Dark","hours":3.26,"n":2,"ethan":0},{"date":"2026-10-15","title":"Can Kai Cenat Read? - H3 After Dark #113","show":"After Dark","hours":2.88,"n":0,"ethan":0},{"date":"2026-10-15","title":"Correcting The Record... - H3 Show #317","show":"H3 Show","hours":3.6,"n":3,"ethan":0},{"date":"2026-10-16","title":"I Watched Hereditary For The 1st Time & I Have a Lot To Say - H3 Show #318","show":"H3 Show","hours":3.74,"n":5,"ethan":4},{"date":"2026-10-17","title":"Playing The Backrooms Game \u2622\ufe0f - H3 After Dark #114","show":"After Dark","hours":3.01,"n":0,"ethan":0},{"date":"2026-10-19","title":"Rosanna Pansino Breaks Her Silence - H3 Show #319","show":"H3 Show","hours":3.75,"n":1,"ethan":0},{"date":"2026-10-20","title":"Trying In-N-Out For The First Time - H3 After Dark #115","show":"After Dark","hours":2.9,"n":0,"ethan":0},{"date":"2026-10-21","title":"The Crew Gives Ethan A Makeover - H3 Show #320","show":"H3 Show","hours":3.89,"n":0,"ethan":0}],"words":[["thank",33],["shout",27],["chat",16],["great",12],["stop",12],["sorry",11],["birthday",11]],"copeople":[["Dan",373],["Ethan",330],["David",222],["Zach",186],["AB",163],["Tom",155],["Harley",120],["Morgan",102],["Hila",92],["Lena",77],["Kate",56],["Galya",52]],"position":[178.0,97.0,91.0,86.0,122.0,66.0,66.0,51.0,131.0,169.0],"ranks":{"2026-01":3,"2026-02":6,"2026-03":8,"2026-04":8,"2026-05":9,"2026-06":10,"2026-07":10,"2026-08":9,"2026-09":11,"2026-10":12},"full_form":0,"possessive":85,"longest_gap":[2,"2026-03-24"],"first":["Jan 20","Yeah, anyway, so I met Tamara.","Everything Is Changing... - H3 Show #224"],"last":["Oct 19","I was the weird, like, I was in Color Guard, like, Tamara.","Rosanna Pansino Breaks Her Silence - H3 Show #319"],"youtube_count":448,"quotes":[{"date":"Aug 04","title":"The Australian Mushroom Murders - H3 After Dark #85","q":"Has he been in things? Does Tamara know?","ethan":false},{"date":"Aug 19","title":"The Disneyland Stalker Who Went Viral - H3 Show #298","q":"Tamara should wear that every show.","ethan":false},{"date":"May 22","title":"i need your help","q":"Which I'm sure you know Tamara and Zach","ethan":true},{"date":"Apr 15","title":"AI Companies Stole Our Content. I'm Taking Them to Court.","q":"hey yeah shout out to Tamara","ethan":false},{"date":"Jun 19","title":"We're Moving! - H3 Show #283","q":"The only reason I'm going to survive this break is knowing that we finally get to see the camping vid Tamara's been working so hard on.","ethan":false},{"date":"Apr 04","title":"Nelk's Messy Break Up, New Baldoni Drama, Manosphere Dork Choked Out - H3 Show #253","q":"Tamara said that in the chat.","ethan":false},{"date":"Mar 18","title":"I have bad news.","q":"I agree with Tamara","ethan":false},{"date":"May 12","title":"James Charles Is Finally Getting Cancelled - H3 Show #268","q":"I agree with Tamara","ethan":false},{"date":"Mar 27","title":"Betting My $15,000 Watch - H3 Show #251","q":"Tamara, Galia gave you a Canadian quarter.","ethan":false},{"date":"Apr 04","title":"Nelk's Messy Break Up, New Baldoni Drama, Manosphere Dork Choked Out - H3 Show #253","q":"Tamara, you write it down?","ethan":false}],"burst":0.44,"youtube_misspelled":33,"lift":[["Morgan",102,8.1],["Lena",77,4.0],["Tom",155,3.6],["AB",163,3.5],["Hila",92,3.5],["Zach",186,3.5],["Dan",373,3.4],["Ethan",330,2.6],["Galya",52,2.4],["David",222,1.3],["Harley",120,0.9],["Kate",56,0.9]]};
+const D = {"episodes":[{"date":"2026-01-20","title":"Everything Is Changing... - H3 Show #224","show":"H3 Show","hours":3.75,"t":6,"h":1},{"date":"2026-01-22","title":"Confronting My Biggest Hater In Person - H3 Show #225","show":"H3 Show","hours":3.38,"t":2,"h":5},{"date":"2026-01-24","title":"The Marvel Rivals Situation Is Inexcusable - H3 Show #226","show":"H3 Show","hours":3.78,"t":5,"h":3},{"date":"2026-01-27","title":"America is F*&KED - H3 Show #227","show":"H3 Show","hours":3.81,"t":6,"h":3},{"date":"2026-01-29","title":"Trisha Paytas Is My Favorite Zionist - H3 Show #228","show":"H3 Show","hours":3.43,"t":8,"h":9},{"date":"2026-01-30","title":"Olivia Explains Beckham Drama To Room Full Of Haters - H3 Show #229","show":"H3 Show","hours":3.27,"t":11,"h":2},{"date":"2026-02-05","title":"My Friend Is In The Epstein Files - H3 Show #230","show":"H3 Show","hours":3.68,"t":4,"h":2},{"date":"2026-02-05","title":"I was on Piers Morgan, James Charles Billboard Contest Winner! - H3 Show #231","show":"H3 Show","hours":3.4,"t":8,"h":3},{"date":"2026-02-07","title":"Tamara & Lena Explain Taylor Swift, Blake Lively & Baldoni Leaked Text - H3 Show #232","show":"H3 Show","hours":4.19,"t":7,"h":2},{"date":"2026-02-10","title":"Super Bowl Drama, Denims & Emiru Drama - H3 Show #233","show":"H3 Show","hours":4.62,"t":4,"h":9},{"date":"2026-02-17","title":"The James Charles Billboard Was REMOVED - Time For War - H3 Show #235","show":"H3 Show","hours":4.03,"t":11,"h":3},{"date":"2026-02-19","title":"We Solved The Billboard Mystery. James Charles Made a Huge Mistake - H3 Show #236","show":"H3 Show","hours":4.24,"t":1,"h":0},{"date":"2026-02-21","title":"Mind Blowing Conspiracy Theories With The H3 Crew - H3 Show #237","show":"H3 Show","hours":3.86,"t":3,"h":5},{"date":"2026-02-23","title":"Massive Tourettes Drama & Looksmaxxing Drama- H3 Show #238","show":"H3 Show","hours":3.9,"t":3,"h":1},{"date":"2026-02-26","title":"i cant stop crying... - H3 Show #239","show":"H3 Show","hours":3.37,"t":9,"h":6},{"date":"2026-02-27","title":"Clintons Testify on Epstein, Selena Gomez Husband\u2019s Dirty Feet - H3 Show #240","show":"H3 Show","hours":4.0,"t":2,"h":3},{"date":"2026-03-03","title":"The War - H3 Show #241","show":"H3 Show","hours":3.92,"t":0,"h":2},{"date":"2026-03-04","title":"Jim Carrey Is A Clone - CONSPIRACY REVIEW - H3 Show #242","show":"H3 Show","hours":3.68,"t":6,"h":0},{"date":"2026-03-06","title":"Room Full of Boomers Reviews Mean Girl For The First Time - H3 Show #243","show":"H3 Show","hours":3.46,"t":2,"h":1},{"date":"2026-03-09","title":"Everyone Is Turning On Timoth\u00e9e Chalamet - H3 Show #244","show":"H3 Show","hours":3.87,"t":4,"h":2},{"date":"2026-03-11","title":"Anisa Returns To Streaming DISASTER, idubbbz PANICS - H3 Show #245","show":"H3 Show","hours":3.71,"t":3,"h":10},{"date":"2026-03-13","title":"Manosphere Civil War: \"He's Gay!\" \"He's a Jew!\"","show":"Other","hours":4.04,"t":2,"h":0},{"date":"2026-03-17","title":"THE 2026 SUBATHON ST. PATRICKS DAY SPECTACULAR!!!","show":"Other","hours":7.07,"t":29,"h":9},{"date":"2026-03-18","title":"I have bad news.","show":"Other","hours":3.63,"t":3,"h":10},{"date":"2026-03-20","title":"Bachelorette Cancelled Amid Insane Scandal - H3 Show #248","show":"H3 Show","hours":4.18,"t":1,"h":6},{"date":"2026-03-21","title":"Another Duggar Arrested (Disturbing) - H3 After Dark #28","show":"After Dark","hours":2.49,"t":0,"h":0},{"date":"2026-03-23","title":"The Chappell Roan Situation Is Bizarre - H3 Show #249","show":"H3 Show","hours":4.06,"t":5,"h":4},{"date":"2026-03-24","title":"The Hasan Cuba Trip - H3 After Dark #29","show":"After Dark","hours":2.84,"t":0,"h":0},{"date":"2026-03-24","title":"Afroman Defamation Trial Deep Dive - H3 After Dark #30","show":"After Dark","hours":3.37,"t":0,"h":0},{"date":"2026-03-25","title":"Guided Mediation With Trisha Paytas - H3 Show #250","show":"H3 Show","hours":3.8,"t":6,"h":1},{"date":"2026-03-26","title":"WNBA Dating Drama (Dijonai Carrington & Jackie Young) - H3 After Dark #31","show":"After Dark","hours":3.49,"t":0,"h":0},{"date":"2026-03-27","title":"Betting My $15,000 Watch - H3 Show #251","show":"H3 Show","hours":3.97,"t":5,"h":3},{"date":"2026-03-28","title":"Clavicular Shoots An Alligator & Gets Arrested - H3 After Dark #32","show":"After Dark","hours":2.93,"t":0,"h":0},{"date":"2026-03-30","title":"Criminals Steal Truck Carrying 12 Tons of KitKat - H3 After Dark #33","show":"After Dark","hours":3.2,"t":0,"h":0},{"date":"2026-03-31","title":"Gerhardt Konig Murder Trial Wife's Shocking Survival Story - H3 After Dark #34","show":"After Dark","hours":2.93,"t":0,"h":0},{"date":"2026-04-01","title":"Trisha Attacks Hila\u2019s Mom - H3 Show #252","show":"H3 Show","hours":4.23,"t":5,"h":7},{"date":"2026-04-02","title":"Island Boy Starts Crying & Storms Off Set - H3 After Dark #35","show":"After Dark","hours":2.89,"t":0,"h":0},{"date":"2026-04-04","title":"Nelk's Messy Break Up, New Baldoni Drama, Manosphere Dork Choked Out - H3 Show #253","show":"H3 Show","hours":4.19,"t":4,"h":1},{"date":"2026-04-06","title":"Andrew Tate Crashes Out On Stream (He's Depressed, He's Scared, He's Lonely) - H3 Show #254","show":"H3 Show","hours":3.78,"t":6,"h":2},{"date":"2026-04-07","title":"Noah Beck Sister Faces Grooming Allegations - H3 After Dark #37","show":"After Dark","hours":3.27,"t":0,"h":0},{"date":"2026-04-07","title":"Cheating Husband Caught on TikTok - H3 After Dark #36","show":"After Dark","hours":2.31,"t":0,"h":0},{"date":"2026-04-07","title":"Galya Reads Our Birth Charts! (Astrology Special) - H3 After Dark #38","show":"After Dark","hours":3.7,"t":0,"h":0},{"date":"2026-04-08","title":"I Am Suing Noah Samsen - H3 Show #255","show":"H3 Show","hours":3.68,"t":0,"h":9},{"date":"2026-04-09","title":"Rapper Offset Shot Outside Florida Casino & Cardi B Responds - H3 After Dark #39","show":"After Dark","hours":3.54,"t":0,"h":0},{"date":"2026-04-10","title":"Trisha Paytas\u2019 New Family Channel Is Concerning - H3 Show #256","show":"H3 Show","hours":3.43,"t":4,"h":2},{"date":"2026-04-11","title":"Colleen Ballinger is Homeless - H3 After Dark #40","show":"After Dark","hours":3.38,"t":0,"h":1},{"date":"2026-04-13","title":"Trump Is The Antichrist & James Charles Ruins Coachella - H3 Show #257","show":"H3 Show","hours":3.91,"t":4,"h":19},{"date":"2026-04-14","title":"Alix Earle vs Alex Cooper Feud ft. Morgan! - H3 After Dark #42","show":"After Dark","hours":3.22,"t":0,"h":0},{"date":"2026-04-14","title":"The Sykkuno Cheating Situation - H3 After Dark #41","show":"After Dark","hours":3.31,"t":0,"h":0},{"date":"2026-04-15","title":"AI Companies Stole Our Content. I'm Taking Them to Court.","show":"Other","hours":4.24,"t":1,"h":4},{"date":"2026-04-16","title":"The Clavicular Over Dose Is Serious, Sneako Attacked on The Street - H3 After Dark #43","show":"After Dark","hours":2.86,"t":1,"h":0},{"date":"2026-04-18","title":"The Quartering Is A Low IQ Inbred Loser - H3 Show #259","show":"H3 Show","hours":4.43,"t":15,"h":7},{"date":"2026-04-18","title":"Boys Night Ft. Harley, AB & David! - H3 After Dark #44","show":"After Dark","hours":3.05,"t":0,"h":0},{"date":"2026-04-20","title":"Trisha Paytas Doesn\u2019t Want You To See This Video - H3 Show #260","show":"H3 Show","hours":3.62,"t":6,"h":2},{"date":"2026-04-21","title":"Johnny Somali is Going to Prison For a Long Time - H3 After Dark #45","show":"After Dark","hours":3.32,"t":0,"h":0},{"date":"2026-04-22","title":"Is Trisha Paytas Trying To Take Our Subreddit Down & Sykkuno Situation Gets Worse... - H3 Show #261","show":"H3 Show","hours":3.9,"t":8,"h":5},{"date":"2026-04-23","title":"Disturbing Global SA Network Uncovered: \u201c62 million views\u201d - H3 After Dark #46","show":"After Dark","hours":2.7,"t":0,"h":0},{"date":"2026-04-24","title":"This Lawsuit Could End MrBeast's Career - H3 Show #262","show":"H3 Show","hours":3.7,"t":7,"h":1},{"date":"2026-04-25","title":"Playing Overcooked & Ramen Taste Test - H3 After Dark #47","show":"After Dark","hours":2.9,"t":0,"h":0},{"date":"2026-04-27","title":"Someone Tried To Kill Trump Again - H3 Show #263.mp4","show":"H3 Show","hours":3.46,"t":2,"h":4},{"date":"2026-04-28","title":"Megan Thee Stallion Dumps Cheater Klay Thompson - H3 After Dark #48","show":"After Dark","hours":3.65,"t":0,"h":0},{"date":"2026-04-29","title":"Trisha HATES Moses\u2019 Cooking & Michael Jackson Movie Review - H3 Show #264","show":"H3 Show","hours":3.91,"t":5,"h":0},{"date":"2026-04-30","title":"Hasan DRAGGED for Pragmata Comments - H3 After Dark #50","show":"After Dark","hours":3.13,"t":0,"h":0},{"date":"2026-05-01","title":"H3 is closing down","show":"Other","hours":4.12,"t":0,"h":1},{"date":"2026-05-04","title":"Huge Legal Victory Against Reddit Mods - H3 Show #266","show":"H3 Show","hours":3.98,"t":4,"h":4},{"date":"2026-05-05","title":"Britney Spears Pleads Guilty in DUI Case - H3 After Dark #52","show":"After Dark","hours":3.27,"t":0,"h":0},{"date":"2026-05-06","title":"The D4VD Case Keeps Getting Worse (Full Breakdown) H3 After Dark #53","show":"After Dark","hours":2.67,"t":0,"h":0},{"date":"2026-05-06","title":"we\u2019re all gonna die - H3 Show #267","show":"H3 Show","hours":4.11,"t":3,"h":5},{"date":"2026-05-08","title":"She RUINED His Career??? (Key & Peele Breakup Explained) - H3 After Dark #55","show":"After Dark","hours":2.68,"t":0,"h":0},{"date":"2026-05-11","title":"Marjorie Taylor Greene vs AOC: The Leftist Meltdown Explained - H3 After Dark #56","show":"After Dark","hours":3.68,"t":0,"h":0},{"date":"2026-05-12","title":"James Charles Is Finally Getting Cancelled - H3 Show #268","show":"H3 Show","hours":3.62,"t":2,"h":2},{"date":"2026-05-12","title":"Clavicular Might Go To Jail For This - H3 After Dark #54","show":"After Dark","hours":2.23,"t":0,"h":0},{"date":"2026-05-13","title":"The Trisha Paytas Situation","show":"Other","hours":2.85,"t":0,"h":0},{"date":"2026-05-15","title":"I'm Squashing The Beef With iDubbbz - H3 Show #270","show":"H3 Show","hours":4.27,"t":2,"h":3},{"date":"2026-05-18","title":"Kouri Richins Sentenced To Life Without Parole - H3 After Dark #57","show":"After Dark","hours":3.15,"t":0,"h":0},{"date":"2026-05-18","title":"The Crew Are Lost In The Woods So We Are Doing A Bread Tierlist - H3 After Dark #58","show":"After Dark","hours":3.3,"t":0,"h":0},{"date":"2026-05-19","title":"Swipe Right or Left: We Rate Your Dating Profiles - H3 After Dark #59","show":"After Dark","hours":3.76,"t":0,"h":0},{"date":"2026-05-20","title":"James Charles Can\u2019t Escape His Past & Ned Fulmer\u2019s Shameless Grift - H3 Show #271","show":"H3 Show","hours":3.46,"t":2,"h":4},{"date":"2026-05-21","title":"addressing the controversy...","show":"Other","hours":2.61,"t":0,"h":0},{"date":"2026-05-22","title":"i need your help","show":"Other","hours":3.83,"t":3,"h":5},{"date":"2026-05-23","title":"Racist Streamer Chud The Builder Facing 60 Years in Prison - H3 After Dark #61","show":"After Dark","hours":2.37,"t":0,"h":0},{"date":"2026-05-26","title":"Mackenzie Shirilla EXCLUSIVE: Davion's Friend DM'ed Us - H3 After Dark #62","show":"After Dark","hours":3.33,"t":0,"h":0},{"date":"2026-05-27","title":"JAMES CHARLE'S DID IT AGAIN, Britney Spears' DUI Bodycam Footage - H3 Show #273","show":"H3 Show","hours":4.01,"t":5,"h":2},{"date":"2026-05-28","title":"The Steroids Olympics Was a Total DISASTER (Enchanced Games) - H3 After Dark #63","show":"After Dark","hours":2.95,"t":0,"h":0},{"date":"2026-05-29","title":"Reckless Ben & The $200k Lego Theft - H3 Show #274","show":"H3 Show","hours":3.61,"t":1,"h":1},{"date":"2026-05-30","title":"Asmongold definitely isn\u2019t gay - H3 After Dark #64","show":"After Dark","hours":2.8,"t":0,"h":0},{"date":"2026-06-01","title":"Hasan Banned from UK, Lolcow's Show Ending Fallout - H3 Show #275","show":"H3 Show","hours":3.77,"t":2,"h":6},{"date":"2026-06-02","title":"Graham Platner Deep Dive (Maine Senate Primary) - H3 After Dark #66","show":"After Dark","hours":3.24,"t":0,"h":0},{"date":"2026-06-02","title":"This YouTube Prankster Went Too Far - H3 After Dark #65","show":"After Dark","hours":2.45,"t":0,"h":0},{"date":"2026-06-03","title":"I Have To Talk About The Asmongold Situation - H3 Show #276","show":"H3 Show","hours":3.68,"t":1,"h":3},{"date":"2026-06-04","title":"Clavicular Got A Nose Job on Stream - H3 After Dark #67","show":"After Dark","hours":2.81,"t":0,"h":0},{"date":"2026-06-05","title":"Sykkuno Returns, Reckless Ben Stunning Update - H3 Show #277","show":"H3 Show","hours":3.52,"t":3,"h":3},{"date":"2026-06-06","title":"\u2018Off Campus\u2019 Star Mika Abdalla Dumps Jake Short After 5 Years - H3 After Dark #68","show":"After Dark","hours":3.43,"t":0,"h":0},{"date":"2026-06-08","title":"Insane Mrbeast Leaks & Exclusive Reckless Ben Updates! - H3 Show #278","show":"H3 Show","hours":4.0,"t":5,"h":2},{"date":"2026-06-09","title":"Karen Read's Explosive Lawsuit Against Cops (Full Case Breakdown & Updates) - H3 After Dark #70","show":"After Dark","hours":3.71,"t":0,"h":0},{"date":"2026-06-09","title":"Trump Just RUINED The Knicks Game Parties - H3 After Dark #69","show":"After Dark","hours":2.79,"t":0,"h":0},{"date":"2026-06-11","title":"Explaining My Lawsuit Against iDubbbz - H3 Show #279","show":"H3 Show","hours":3.63,"t":1,"h":2},{"date":"2026-06-11","title":"Karen Read Trial Juror Calls In - H3 After Dark #71","show":"After Dark","hours":2.8,"t":0,"h":0},{"date":"2026-06-12","title":"Responding To MoistCr1TiKaL - H3 Show #280","show":"H3 Show","hours":3.78,"t":0,"h":10},{"date":"2026-06-13","title":"Taylor Swift Wedding Rumors & Rating Fan Dating Profiles - H3 After Dark #72","show":"After Dark","hours":3.32,"t":0,"h":0},{"date":"2026-06-15","title":"Remembering Oliver Tree - H3 Show #281","show":"H3 Show","hours":4.46,"t":2,"h":6},{"date":"2026-06-16","title":"Nostalgia Night: Watching Old YouTube Classics! - H3 After Dark #73","show":"After Dark","hours":1.5,"t":0,"h":0},{"date":"2026-06-16","title":"Europeans Go CRAZY for American Foods (World Cup) - H3 After Dark #74","show":"After Dark","hours":3.39,"t":0,"h":0},{"date":"2026-06-17","title":"I'm Dropping The Lawsuit - H3 Show #282","show":"H3 Show","hours":3.5,"t":0,"h":0},{"date":"2026-06-18","title":"The Keke Palmer & Sean Evans Rumors Heat Up - H3 After Dark #75","show":"After Dark","hours":3.05,"t":0,"h":0},{"date":"2026-06-19","title":"We're Moving! - H3 Show #283","show":"H3 Show","hours":4.17,"t":8,"h":3},{"date":"2026-06-20","title":"Our Last Episode!","show":"Other","hours":2.3,"t":0,"h":0},{"date":"2026-07-14","title":"Charlie Kirk Murder Trial: Tyler Robinson's Ex Testifies - H3 After Dark #77","show":"After Dark","hours":3.4,"t":0,"h":0},{"date":"2026-07-14","title":"Revealing Our $600k Studio - H3 Show #284","show":"H3 Show","hours":4.11,"t":7,"h":6},{"date":"2026-07-16","title":"Huge Love Island Scandal, Connor Murphy Death Scandal - H3 Show #285","show":"H3 Show","hours":4.56,"t":4,"h":2},{"date":"2026-07-18","title":"Trying The Viral Sprite Challenge - H3 After Dark #78","show":"After Dark","hours":2.42,"t":0,"h":0},{"date":"2026-07-20","title":"Tate Brothers Arrested w/ Disturbing New Charges - H3 Show #287","show":"H3 Show","hours":3.84,"t":1,"h":8},{"date":"2026-07-20","title":"These Changes Have Ruined Me - H3 Show #286","show":"H3 Show","hours":3.63,"t":1,"h":7},{"date":"2026-07-21","title":"Murdaugh Murders: Deep Dive & Latest News ft. Ethan - H3 After Dark #79","show":"After Dark","hours":2.68,"t":0,"h":1},{"date":"2026-07-22","title":"Reckless Ben's Life Is In Danger - H3 Show #288","show":"H3 Show","hours":3.97,"t":2,"h":8},{"date":"2026-07-27","title":"I Hosted Oliver Tree's Memorial - H3 Show #289","show":"H3 Show","hours":3.81,"t":2,"h":12},{"date":"2026-07-28","title":"Hasan Sicced His Audience On David Pakman For Making Fun Of Him - H3 After Dark #80","show":"After Dark","hours":2.6,"t":0,"h":0},{"date":"2026-07-28","title":"D4vd Trial: Somehow Worse Than We Thought (Shocking Updates) - H3 After Dark #82","show":"After Dark","hours":1.13,"t":0,"h":0},{"date":"2026-07-28","title":"The JiDion Situation - H3 After Dark #81","show":"After Dark","hours":3.6,"t":0,"h":0},{"date":"2026-07-29","title":"Jared Leto Accused By 9 Underaged Girls - H3 Show #290","show":"H3 Show","hours":3.52,"t":9,"h":4},{"date":"2026-07-30","title":"HARLEY IS BACK FROM SHAMBHALA - H3 After Dark #83","show":"After Dark","hours":3.07,"t":0,"h":0},{"date":"2026-07-31","title":"I Sent 12,000 Postcards to James Charles' Neighbors - H3 Show #291","show":"H3 Show","hours":3.9,"t":8,"h":6},{"date":"2026-08-01","title":"Is Hank Green Quitting The Internet? - H3 After Dark #84","show":"After Dark","hours":2.61,"t":0,"h":0},{"date":"2026-08-03","title":"Andrew Tate Sent Me A Death Threat - H3 Show #292","show":"H3 Show","hours":3.75,"t":3,"h":0},{"date":"2026-08-04","title":"The Australian Mushroom Murders - H3 After Dark #85","show":"After Dark","hours":3.44,"t":1,"h":0},{"date":"2026-08-05","title":"Perez Hilton's Disturbing TikTok Livestream - H3 Show #293","show":"H3 Show","hours":3.91,"t":3,"h":2},{"date":"2026-08-06","title":"David Makes Us Laugh\u2026 Or Else - H3 After Dark #86","show":"After Dark","hours":2.26,"t":0,"h":0},{"date":"2026-08-07","title":"The Asmongold Situation Is Insane - H3 Show #294","show":"H3 Show","hours":3.74,"t":1,"h":1},{"date":"2026-08-08","title":"Rating Fans Dating Profiles - H3 After Dark #87","show":"After Dark","hours":2.98,"t":0,"h":0},{"date":"2026-08-11","title":"Sara Gilson: TikToker Murdered After Accusing Husband of CSA - H3 After Dark #88","show":"After Dark","hours":2.44,"t":0,"h":0},{"date":"2026-08-12","title":"What's Going On With Ariana Grande! ft Olivia - H3 Show #295","show":"H3 Show","hours":2.37,"t":2,"h":0},{"date":"2026-08-13","title":"David's Bachelor Party (Boys Only)!!! - H3 After Dark #89","show":"After Dark","hours":2.74,"t":0,"h":0},{"date":"2026-08-14","title":"Mike Clum Breaks Down His EDP Documentary - H3 Show #296","show":"H3 Show","hours":3.41,"t":2,"h":4},{"date":"2026-08-15","title":"Natalie Portman EXPOSED in New Book - H3 After Dark #90","show":"After Dark","hours":2.94,"t":0,"h":0},{"date":"2026-08-17","title":"Selena Gomez & Her Mom Accused Of Fraud - H3 Show #297","show":"H3 Show","hours":3.63,"t":6,"h":0},{"date":"2026-08-18","title":"Dan Explains Warhammer To Us - H3 After Dark #91","show":"After Dark","hours":3.17,"t":0,"h":0},{"date":"2026-08-19","title":"The Disneyland Stalker Who Went Viral - H3 Show #298","show":"H3 Show","hours":3.01,"t":3,"h":3},{"date":"2026-08-20","title":"What Happened To Hayden Panettiere? - H3 After Dark #92","show":"After Dark","hours":2.1,"t":0,"h":0},{"date":"2026-08-25","title":"James Charles Talking To Another 16 Year Old - H3 Show #299","show":"H3 Show","hours":3.82,"t":9,"h":1},{"date":"2026-08-25","title":"BROKEN INTERNET - PLEASE IGNORE - H3 After Dark #93","show":"After Dark","hours":0.83,"t":0,"h":0},{"date":"2026-08-27","title":"Her Husband Cheated On Her With Her Best Friend - H3 Show #300","show":"H3 Show","hours":3.31,"t":3,"h":2},{"date":"2026-08-27","title":"Rolling Stone Exposes Reggie Watts - H3 After Dark #94","show":"After Dark","hours":2.63,"t":0,"h":0},{"date":"2026-08-28","title":"Aba Exposed As a Massive Creep - H3 Show #301","show":"H3 Show","hours":4.45,"t":6,"h":4},{"date":"2026-08-29","title":"The Callaway Golf Controversy Is Awful - H3 After Dark #95","show":"After Dark","hours":2.62,"t":0,"h":0},{"date":"2026-08-31","title":"Fake NFL Player Scams Millions in Bizzare Swindle That's Both Funny & Shocking - H3 Show #302","show":"H3 Show","hours":3.9,"t":2,"h":2},{"date":"2026-09-01","title":"Does South Korea Have a New Serial Killer? (Jeju Island Murders) - H3 After Dark #96","show":"After Dark","hours":2.66,"t":0,"h":0},{"date":"2026-09-04","title":"Markiplier\u2019s $20 Million GoPro Scandal - H3 Show #303","show":"H3 Show","hours":3.92,"t":4,"h":4},{"date":"2026-09-05","title":"Feminist Forced To Name 100 Men - H3 After Dark #97","show":"After Dark","hours":2.79,"t":0,"h":0},{"date":"2026-09-08","title":"MikeFromPA Unbanned On Twitch ft. Hutch - H3 After Dark #98","show":"After Dark","hours":3.13,"t":0,"h":0},{"date":"2026-09-09","title":"Hunter Biden Launches Crypto Meme Coin After Stealing Channel 5 Email List - H3 Show #304","show":"H3 Show","hours":3.79,"t":0,"h":0},{"date":"2026-09-10","title":"Jack Doherty Arrested For Domestic Battery - H3 After Dark #99","show":"After Dark","hours":2.79,"t":0,"h":0},{"date":"2026-09-11","title":"The Trumpet Guy Interview  \"You're Nothing!\" - H3 Show #305","show":"H3 Show","hours":3.62,"t":0,"h":0},{"date":"2026-09-12","title":"Our 100th Episode & Playing RV There Yet? - H3 After Dark #100","show":"After Dark","hours":2.71,"t":0,"h":0},{"date":"2026-09-14","title":"Rosanna Pansino Files Domestic Violence Restraining Order Against Boyfriend - H3 Show #306","show":"H3 Show","hours":3.55,"t":0,"h":0},{"date":"2026-09-15","title":"The Emmys! The Winners, Losers & Fashion - H3 After Dark #101","show":"After Dark","hours":2.98,"t":0,"h":0},{"date":"2026-09-17","title":"The Kevin Langue Drama Is Insane - H3 After Dark #102","show":"After Dark","hours":3.02,"t":0,"h":0},{"date":"2026-09-17","title":"Nicol Concilio Confronts Rich Lux On His Bullying - H3 Show #307","show":"H3 Show","hours":3.71,"t":4,"h":4},{"date":"2026-09-19","title":"She's Had Enough: Ukrainian Refugee GOES OFF On Hasan Piker - H3 After Dark #103","show":"After Dark","hours":3.34,"t":0,"h":0},{"date":"2026-09-19","title":"Getting Drunk & Playing Games For Oktoberfest - H3 Show #308","show":"H3 Show","hours":3.56,"t":3,"h":6},{"date":"2026-09-22","title":"Lauren Boebert Paid $200k To Keep Her Gay Secret Quiet - H3 After Dark #104","show":"After Dark","hours":2.94,"t":0,"h":0},{"date":"2026-09-23","title":"Channing Tatum Caught Trolling Ex-Girlfriend From A Burner Account - H3 Show #309","show":"H3 Show","hours":3.84,"t":2,"h":3},{"date":"2026-09-24","title":"Clavicular charged with felony SA - H3 After Dark #105","show":"After Dark","hours":2.72,"t":0,"h":0},{"date":"2026-09-25","title":"Content Court: Candace Owens - H3 Show #310","show":"H3 Show","hours":4.27,"t":0,"h":0},{"date":"2026-09-26","title":"The Most Cringe Murder Trial Ever: Caleb Flynn - H3 After Dark #106","show":"After Dark","hours":1.87,"t":0,"h":0},{"date":"2026-09-28","title":"The Taylor Swift & Chris Hansen Situation Is Crazy - H3 Show #311","show":"H3 Show","hours":4.06,"t":1,"h":2},{"date":"2026-09-29","title":"Cornell Scandal: New Lawsuit Exposes SA Cover-Up - H3 After Dark #107","show":"After Dark","hours":3.29,"t":0,"h":0},{"date":"2026-09-30","title":"EMERGENCY EPISODE: Candace Owens is Gay - Revealed in Massive Investigation - H3 Show #312","show":"H3 Show","hours":3.71,"t":0,"h":0},{"date":"2026-10-01","title":"The Pettiest Fitness Beef Goes Viral (ScottyKFitness & IronSanctuary) - H3 After Dark #108","show":"After Dark","hours":3.09,"t":0,"h":0},{"date":"2026-10-02","title":"Gypsy-Rose Blanchard\u2019s Fiance\u2019s Mysterious Death - H3 After Dark #109","show":"After Dark","hours":1.96,"t":0,"h":0},{"date":"2026-10-02","title":"Confronting Howie Mandel About His Hand Job Scandal - H3 Show #313","show":"H3 Show","hours":2.49,"t":0,"h":0},{"date":"2026-10-05","title":"Tom Schwartz - H3 Show #314","show":"H3 Show","hours":3.65,"t":2,"h":3},{"date":"2026-10-06","title":"We Interviewed an H3 Snark Moderator","show":"Other","hours":3.73,"t":0,"h":3},{"date":"2026-10-07","title":"Brittany Broski Cheating Scandal Explained - H3 Show #315","show":"H3 Show","hours":3.03,"t":0,"h":0},{"date":"2026-10-08","title":"Ranking Every Horror Movie Ever - H3 After Dark #111","show":"After Dark","hours":2.65,"t":0,"h":0},{"date":"2026-10-09","title":"I Watched Halloween For The 1st Time & I Have a Lot To Say - H3 Show #316","show":"H3 Show","hours":3.94,"t":0,"h":2},{"date":"2026-10-13","title":"Selma Blair Bites Flight Attendant & Gets Kicked Off Plane - H3 After Dark #112","show":"After Dark","hours":3.18,"t":0,"h":0},{"date":"2026-10-15","title":"Can Kai Cenat Read? - H3 After Dark #113","show":"After Dark","hours":2.83,"t":0,"h":0},{"date":"2026-10-15","title":"Correcting The Record... - H3 Show #317","show":"H3 Show","hours":3.51,"t":0,"h":0},{"date":"2026-10-16","title":"I Watched Hereditary For The 1st Time & I Have a Lot To Say - H3 Show #318","show":"H3 Show","hours":3.68,"t":4,"h":16},{"date":"2026-10-17","title":"Playing The Backrooms Game \u2622\ufe0f - H3 After Dark #114","show":"After Dark","hours":2.96,"t":0,"h":0},{"date":"2026-10-19","title":"Rosanna Pansino Breaks Her Silence - H3 Show #319","show":"H3 Show","hours":3.68,"t":0,"h":1},{"date":"2026-10-20","title":"Trying In-N-Out For The First Time - H3 After Dark #115","show":"After Dark","hours":2.85,"t":0,"h":0},{"date":"2026-10-21","title":"The Crew Gives Ethan A Makeover - H3 Show #320","show":"H3 Show","hours":3.87,"t":0,"h":2}],"tam":{"words":[["thank",17],["stop",8],["put",5],["ask",5],["sorry",4],["listen",4],["quarters",4],["live",4]],"position":[96.0,38.0,36.0,35.0,39.0,21.0,20.0,12.0,32.0,34.0],"ranks":{"2026-01":3,"2026-02":7,"2026-03":8,"2026-04":5,"2026-05":10,"2026-06":9,"2026-07":10,"2026-08":9,"2026-09":11,"2026-10":11},"lift":{"Morgan":[23,10.0],"Lena":[22,5.3],"Hila":[27,4.7],"Galya":[8,4.4],"AB":[42,4.0],"Tom":[37,3.8],"David":[29,2.6],"Dan":[61,2.3],"Zach":[23,2.0],"Love":[1,2.0],"Harley":[16,1.8],"Ethan":[20,1.8],"Kate":[8,1.3],"Nathan":[0,0.0],"Avery":[0,0.0],"Blizzardwolfy":[0,0.0]},"possessive":24,"full_form":0,"burst":0.31,"all_mentions":1057,"first":["Jan 20","Yeah, anyway, so I met Tamara.","Everything Is Changing... - H3 Show #224"],"last":["Oct 16","Tamara","I Watched Hereditary For The 1st Time & I Have a Lot To Say - H3 Show #318"],"quotes":[{"date":"Feb 27","title":"Clintons Testify on Epstein, Selena Gomez Husband\u2019s Dirty Feet - H3 Show #240","q":"Hey, Tamara, this might surprise you, but we are doing a show."},{"date":"Feb 07","title":"Tamara & Lena Explain Taylor Swift, Blake Lively & Baldoni Leaked Text - H3 Show #232","q":"Tamara, do you want to say it?"},{"date":"Jan 29","title":"Trisha Paytas Is My Favorite Zionist - H3 Show #228","q":"Wait, so how did Tamara tell you?"},{"date":"Apr 24","title":"This Lawsuit Could End MrBeast's Career - H3 Show #262","q":"Tamara has put Amber to work there."},{"date":"Jun 19","title":"We're Moving! - H3 Show #283","q":"Tamara, Today, and Yesterday."},{"date":"Mar 17","title":"THE 2026 SUBATHON ST. PATRICKS DAY SPECTACULAR!!!","q":"So now we took it off Tamara."}]},"hila":{"words":[["mom",6],["send",5],["beautiful",5],["wife",5],["sorry",5],["tomorrow",4],["joined",4]],"position":[85.0,44.0,29.0,36.0,42.0,41.0,20.0,16.0,17.0,20.0],"ranks":{"2026-01":7,"2026-02":10,"2026-03":10,"2026-04":6,"2026-05":9,"2026-06":6,"2026-07":8,"2026-08":11,"2026-09":10,"2026-10":9},"lift":{"Love":[3,6.2],"Ethan":[53,4.8],"Tamara":[27,4.7],"AB":[38,3.8],"Lena":[14,3.5],"Kate":[17,2.8],"Tom":[24,2.5],"Morgan":[5,2.3],"Dan":[53,2.0],"Zach":[19,1.7],"David":[15,1.4],"Nathan":[1,1.2],"Galya":[2,1.1],"Harley":[8,0.9],"Avery":[0,0.0],"Blizzardwolfy":[0,0.0]},"possessive":53,"full_form":1,"burst":0.24,"all_mentions":914,"first":["Jan 20","more mild the flavor they they recommend two scoops so if you're like me and hila then that's 200","Everything Is Changing... - H3 Show #224"],"last":["Oct 21","well Hila's not here","The Crew Gives Ethan A Makeover - H3 Show #320"],"quotes":[{"date":"Jan 22","title":"Confronting My Biggest Hater In Person - H3 Show #225","q":"Work hard, you can achieve anything, Hila."},{"date":"Oct 05","title":"Tom Schwartz - H3 Show #314","q":"Look at this shot, Hila."},{"date":"Aug 14","title":"Mike Clum Breaks Down His EDP Documentary - H3 Show #296","q":"Well, I have the Hila look-alike."},{"date":"Feb 21","title":"Mind Blowing Conspiracy Theories With The H3 Crew - H3 Show #237","q":"We gotta make some of these, Hila."},{"date":"Mar 20","title":"Bachelorette Cancelled Amid Insane Scandal - H3 Show #248","q":"If I just threw Hila out"},{"date":"Apr 13","title":"Trump Is The Antichrist & James Charles Ruins Coachella - H3 Show #257","q":"But Hila's afraid that..."}]},"extra":{"tam":{"chat":{"other_n":566,"ethan_n":361,"other_flag":99,"ethan_flag":18},"first":[178.7,196.1,4.3,0.5,56.9,33.6,5.5,11.0,105.4,14.7,8.7,90.0,1.9,14.9,180.4,21.9,8.8,2.1,22.7,210.2,2.6,32.5,2.0,28.3,37.6,147.4,15.2,35.7,57.5,9.0,40.2,77.8,52.8,11.4,20.5,67.8,23.9,40.2,15.8,20.3,74.1,21.0,33.4,52.2,8.4,27.8,16.4,70.0,6.8,161.5,133.3,83.4,163.0,2.7,13.1,12.5,1.8,14.3,38.0,5.4,25.9,58.0,2.0,2.6,19.5,6.5,1.9,41.5,1.7,2.0,49.1,16.8,57.0,15.2,213.0,24.6,8.1,4.0,2.6,3.0]},"hila":{"chat":{"ethan_n":348,"other_n":475,"other_flag":45,"ethan_flag":12},"first":[29.9,137.6,115.7,6.1,197.0,0.5,3.8,5.9,6.9,2.2,119.3,41.9,0.2,17.9,22.2,29.0,14.3,56.7,13.0,19.9,2.4,23.7,2.3,56.3,1.2,0.9,1.8,0.8,23.4,43.3,8.7,100.2,8.6,85.0,1.5,211.9,4.6,113.6,30.3,17.8,63.7,11.5,0.3,27.5,1.2,173.0,0.2,39.9,106.9,5.8,84.8,195.1,3.4,8.1,0.6,10.0,3.3,63.6,21.3,46.2,2.6,2.8,2.2,86.2,6.8,2.9,0.8,31.0,118.3,14.6,20.1,1.2,6.8,30.9,73.8,4.2,111.4,41.3,17.4,26.3,0.1]}}};
 const $ = id => document.getElementById(id);
 const fmtInt = n => Math.round(n).toLocaleString();
 const tip = $("tip");
@@ -210,143 +233,213 @@ function bindTips(svg) {
 }
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 function niceMax(v) { const p = 10 ** Math.floor(Math.log10(v || 1)), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
-// a bar with a 4px rounded data end, anchored to its baseline
 function vbar(x, y0, w, h, r = 4) { if (h <= 0) return ""; r = Math.min(r, w / 2, h); const y = y0 - h;
   return `M${x},${y0}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y0}Z`; }
+// bar hanging down from a baseline (for the lower half of the butterfly chart)
+function vbarDown(x, y0, w, h, r = 4) { if (h <= 0) return ""; r = Math.min(r, w / 2, h); const y = y0 + h;
+  return `M${x},${y0}V${y - r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y - r}V${y0}Z`; }
 function hbar(x0, y, w, h, r = 4) { if (w <= 0) return ""; r = Math.min(r, h / 2, w); const x = x0 + w;
   return `M${x0},${y}H${x - r}Q${x},${y} ${x},${y + r}V${y + h - r}Q${x},${y + h} ${x - r},${y + h}H${x0}Z`; }
-
-// horizontal bar list: rows = [{label, value, tip, text}]
-function hbars(el, rows, color, { labelW = 120, unit = "" } = {}) {
-  const W = 460, rowH = 26, H = rows.length * rowH, max = Math.max(...rows.map(r => r.value));
-  const plotW = W - labelW - 56;
+function hbars(el, rows, color, { labelW = 120, max } = {}) {
+  const W = 460, rowH = 26, H = rows.length * rowH; max = max ?? Math.max(...rows.map(r => r.value));
+  const plotW = W - labelW - 70;
   let s = `<svg viewBox="0 0 ${W} ${H}">`;
   rows.forEach((r, i) => {
     const y = i * rowH, w = plotW * r.value / max;
     s += `<g class="grp" data-tip="${esc(r.tip || `${r.label}: ${r.text ?? r.value}`)}"><rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}"/>`;
     s += `<text class="lab" x="${labelW - 8}" y="${y + 17}" text-anchor="end">${esc(r.label)}</text>`;
     s += `<path class="mark" fill="${color}" d="${hbar(labelW, y + 5, w, rowH - 10)}"/>`;
-    s += `<text class="val" x="${labelW + w + 6}" y="${y + 17}">${esc(r.text ?? fmtInt(r.value) + unit)}</text></g>`;
+    s += `<text class="val" x="${labelW + w + 6}" y="${y + 17}">${esc(r.text ?? fmtInt(r.value))}</text></g>`;
   });
   el.innerHTML = s + "</svg>"; bindTips(el.firstChild);
 }
-
-const eps = D.episodes;
-const total = eps.reduce((a, e) => a + e.n, 0), byEthan = eps.reduce((a, e) => a + e.ethan, 0);
-const hours = eps.reduce((a, e) => a + e.hours, 0), withHer = eps.filter(e => e.n > 0).length;
-const best = [...eps].sort((a, b) => b.n - a.n)[0];
-
-// ---- tiles ----
-const tiles = [
-  [fmtInt(total), "times her name was said"],
-  [fmtInt(byEthan), `said by Ethan (${Math.round(100 * byEthan / total)}%)`],
-  [`${withHer}/${eps.length}`, `episodes mention her (${Math.round(100 * withHer / eps.length)}%)`],
-  [(total / hours).toFixed(1), "mentions per hour of show"],
-  [`${Math.round(100 * D.burst)}%`, "of mentions come within a minute of the last one"],
-  [best.n, "most in one episode (the 7-hour St. Patrick's Day subathon)"],
-  [D.possessive, `times as "Tamara's"`],
-  [D.full_form, `times as "Tamara Joseph"`],
-];
-$("tiles").innerHTML = tiles.map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("");
-
-// ---- monthly stacked columns (per episode) ----
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"];
-function monthStats(filter) { return MONTHS.map((m, i) => {
-  const key = `2026-${String(i + 1).padStart(2, "0")}`, es = eps.filter(e => e.date.startsWith(key) && filter(e));
-  const n = es.reduce((a, e) => a + e.n, 0), et = es.reduce((a, e) => a + e.ethan, 0), h = es.reduce((a, e) => a + e.hours, 0);
-  return { m, key, eps: es.length, hours: h, n, ethan: et, rateE: et / h, rateO: (n - et) / h };
-}); }
-const months = monthStats(() => true);
-function drawMonthly(mix) {
-  const months = monthStats(mix === "h3" ? e => e.show === "H3 Show" : () => true);
-  const W = 920, H = 240, L = 34, B = 22, T = 18, ph = H - B - T, bw = (W - L) / months.length;
-  const top = niceMax(Math.max(...months.map(m => m.rateE + m.rateO)));
-  let s = `<svg viewBox="0 0 ${W} ${H}">`;
-  for (let k = 0; k <= 4; k++) { const v = top * k / 4, y = T + ph * (1 - k / 4);
-    s += `<line class="gl" x1="${L}" x2="${W}" y1="${y}" y2="${y}"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${v % 1 ? v.toFixed(1) : v}</text>`; }
-  months.forEach((m, i) => {
-    const x = L + i * bw + bw * 0.18, w = bw * 0.64, y0 = T + ph;
-    const hE = ph * m.rateE / top, hO = ph * m.rateO / top;
-    s += `<g class="grp" data-tip="<b>${m.m} 2026</b> · ${m.eps} ${mix === "h3" ? "H3 Show " : ""}episodes, ${m.hours.toFixed(0)} h<br>${m.n} mentions · ${(m.n / m.hours).toFixed(1)} per hour<br>${m.ethan} by Ethan · ${m.n - m.ethan} by others">`;
-    s += `<rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${ph + B}"/>`;
-    s += `<rect class="mark" fill="var(--ethan)" x="${x}" y="${y0 - hE}" width="${w}" height="${hE}"/>`;
-    s += `<path class="mark" fill="var(--others)" d="${vbar(x, y0 - hE - 2, w, Math.max(0, hO - 2))}"/>`;
-    s += `<text class="val" x="${x + w / 2}" y="${y0 - hE - hO - 6}" text-anchor="middle">${(m.n / m.hours).toFixed(1)}</text>`;
-    s += `<text x="${x + w / 2}" y="${H - 5}" text-anchor="middle">${m.m}</text></g>`;
-  });
-  $("monthly").innerHTML = s + "</svg>"; bindTips($("monthly").firstChild);
+const yLabel = v => +v.toFixed(2);
+function axes(s, L, W, T, ph, top, steps = 4) {
+  for (let k = 0; k <= steps; k++) { const v = top * k / steps, y = T + ph * (1 - k / steps);
+    s += `<line class="gl" x1="${L}" x2="${W}" y1="${y}" y2="${y}"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${yLabel(v)}</text>`; }
+  return s;
 }
-drawMonthly("all");
-$("mix").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-  $("mix").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); drawMonthly(b.dataset.v); });
 
-// ---- rank line (1 at top) ----
+const SIDES = [["t", "tam", "Tamara", "var(--tam)"], ["h", "hila", "Hila", "var(--hila)"]];
+const eps = D.episodes.filter(e => e.show !== "After Dark");   // episodes Ethan hosts
+const hours = eps.reduce((a, e) => a + e.hours, 0);
+const shortTitle = t => t.replace(/ - H3 (Show|After Dark) #\d+/, "");
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"];
+const sum = (arr, f) => arr.reduce((a, e) => a + f(e), 0);
+
+// ---- head to head ----
 (function () {
-  const ranks = months.map(m => D.ranks[m.key]);
-  const W = 460, H = 200, L = 30, R = 14, T = 14, B = 22, pw = W - L - R, ph = H - T - B;
-  const y = r => T + ph * (r - 1) / 16, x = i => L + pw * i / (months.length - 1);
-  let s = `<svg viewBox="0 0 ${W} ${H}">`;
-  [1, 5, 9, 13, 17].forEach(r => s += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(r)}" y2="${y(r)}"/><text x="${L - 6}" y="${y(r) + 4}" text-anchor="end">#${r}</text>`);
-  s += `<polyline fill="none" stroke="var(--one)" stroke-width="2" stroke-linejoin="round" points="${ranks.map((r, i) => `${x(i)},${y(r)}`).join(" ")}"/>`;
-  ranks.forEach((r, i) => {
-    s += `<g class="grp" data-tip="<b>${months[i].m} 2026</b><br>Rank #${r} of 17 by mentions"><rect class="hit" x="${x(i) - pw / 18}" y="${T}" width="${pw / 9}" height="${ph}"/>`;
-    s += `<circle class="mark" cx="${x(i)}" cy="${y(r)}" r="4.5" fill="var(--one)" stroke="var(--panel)" stroke-width="2"/>`;
-    if (i === 0 || i === ranks.length - 1) s += `<text class="val" x="${x(i)}" y="${y(r) - 10}" text-anchor="middle">#${r}</text>`;
-    s += `<text x="${x(i)}" y="${H - 5}" text-anchor="middle">${months[i].m[0]}</text></g>`;
-  });
-  $("rank").innerHTML = s + "</svg>"; bindTips($("rank").firstChild);
+  const stat = k => {
+    const n = sum(eps, e => e[k]), all = sum(D.episodes, e => e[k]);
+    const best = [...eps].sort((a, b) => b[k] - a[k])[0];
+    return { n, all, per: n / hours, withIt: eps.filter(e => e[k] > 0).length, best };
+  };
+  const T = stat("t"), H = stat("h"), both = eps.filter(e => e.t > 0 && e.h > 0).length;
+  const rows = [
+    ["Times Ethan said it (his 100 episodes)", T.n, H.n, v => fmtInt(v)],
+    ["Times per hour of his shows", T.per, H.per, v => v.toFixed(2)],
+    ["Episodes where he says it", T.withIt, H.withIt, v => `${v} of ${eps.length}`],
+    ["Share of everyone's mentions that are Ethan's", T.all / D.tam.all_mentions, H.all / D.hila.all_mentions, v => Math.round(v * 100) + "%"],
+    ["Most in one episode", T.best.t, H.best.h, v => v],
+    ["Mentions within a minute of the last one", D.tam.burst, D.hila.burst, v => Math.round(v * 100) + "%"],
+  ];
+  $("h2h").innerHTML = `<thead><tr><th></th><th><span class="who"><i style="background:var(--tam)"></i>Tamara</span></th><th><span class="who"><i style="background:var(--hila)"></i>Hila</span></th></tr></thead><tbody>` +
+    rows.map(([label, a, b, f]) => `<tr><td>${label}</td><td class="num${a > b ? " lead" : ""}">${f(a)}</td><td class="num${b > a ? " lead" : ""}">${f(b)}</td></tr>`).join("") + "</tbody>";
+  $("h2h-callout").textContent = `Over the year it's nearly a tie: Ethan said "Tamara" ${T.n} times and "Hila" ${H.n} times. He says both names in ${both} of his ${eps.length} episodes. The difference is in timing: Tamara's share fades over the year while Hila's holds steady.`;
 })();
 
-// ---- position in episode ----
+// ---- monthly grouped columns ----
+const months = MONTHS.map((m, i) => {
+  const key = `2026-${String(i + 1).padStart(2, "0")}`, es = eps.filter(e => e.date.startsWith(key));
+  const h = sum(es, e => e.hours), t = sum(es, e => e.t), hi = sum(es, e => e.h);
+  return { m, key, eps: es.length, hours: h, t, h_: hi, rt: t / h, rh: hi / h };
+});
 (function () {
-  const p = D.position, sum = p.reduce((a, b) => a + b, 0);
-  const W = 460, H = 200, L = 30, T = 18, B = 26, ph = H - T - B, bw = (W - L) / p.length, top = niceMax(Math.max(...p));
+  const W = 920, H = 240, L = 34, B = 22, T = 18, ph = H - B - T, bw = (W - L) / months.length;
+  const top = niceMax(Math.max(...months.flatMap(m => [m.rt, m.rh])));
+  let s = axes(`<svg viewBox="0 0 ${W} ${H}">`, L, W, T, ph, top);
+  months.forEach((m, i) => {
+    const gx = L + i * bw, w = bw * 0.3, y0 = T + ph;
+    s += `<g class="grp" data-tip="<b>${m.m} 2026</b> · ${m.eps} episodes, ${m.hours.toFixed(0)} h<br>Tamara: ${m.t} (${m.rt.toFixed(2)}/h)<br>Hila: ${m.h_} (${m.rh.toFixed(2)}/h)"><rect class="hit" x="${gx}" y="${T}" width="${bw}" height="${ph + B}"/>`;
+    [[m.rt, "var(--tam)", gx + bw * 0.18], [m.rh, "var(--hila)", gx + bw * 0.18 + w + 2]].forEach(([v, c, x]) => {
+      const h = ph * v / top;
+      s += `<path class="mark" fill="${c}" d="${vbar(x, y0, w, h)}"/><text class="val" x="${x + w / 2}" y="${y0 - h - 5}" text-anchor="middle" style="font-size:10px">${v.toFixed(1)}</text>`;
+    });
+    s += `<text x="${gx + bw / 2}" y="${H - 5}" text-anchor="middle">${m.m}</text></g>`;
+  });
+  $("monthly").innerHTML = s + "</svg>"; bindTips($("monthly").firstChild);
+})();
+
+// ---- position in episode (share of each name's mentions) ----
+(function () {
+  const pt = D.tam.position.map(v => v / D.tam.position.reduce((a, b) => a + b, 0));
+  const pl = D.hila.position.map(v => v / D.hila.position.reduce((a, b) => a + b, 0));
+  const W = 920, H = 220, L = 34, T = 18, B = 26, ph = H - T - B, bw = (W - L) / 10, top = niceMax(Math.max(...pt, ...pl));
   let s = `<svg viewBox="0 0 ${W} ${H}">`;
-  [0, 0.5, 1].forEach(f => { const yy = T + ph * (1 - f); s += `<line class="gl" x1="${L}" x2="${W}" y1="${yy}" y2="${yy}"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${top * f}</text>`; });
-  p.forEach((v, i) => { const x = L + i * bw + 3, w = bw - 6, h = ph * v / top;
-    s += `<g class="grp" data-tip="${i * 10}–${i * 10 + 10}% of the way through<br>${v} mentions (${Math.round(100 * v / sum)}%)"><rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${ph}"/><path class="mark" fill="var(--one)" d="${vbar(x, T + ph, w, h)}"/></g>`; });
+  [0, 0.5, 1].forEach(f => { const yy = T + ph * (1 - f); s += `<line class="gl" x1="${L}" x2="${W}" y1="${yy}" y2="${yy}"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${Math.round(top * f * 100)}%</text>`; });
+  for (let i = 0; i < 10; i++) {
+    const w = (bw - 8) / 2, x1 = L + i * bw + 3, x2 = x1 + w + 2;
+    s += `<g class="grp" data-tip="${i * 10}–${i * 10 + 10}% of the way through<br>Tamara: ${D.tam.position[i]} (${Math.round(pt[i] * 100)}%)<br>Hila: ${D.hila.position[i]} (${Math.round(pl[i] * 100)}%)"><rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${ph}"/>`;
+    s += `<path class="mark" fill="var(--tam)" d="${vbar(x1, T + ph, w, ph * pt[i] / top, 3)}"/><path class="mark" fill="var(--hila)" d="${vbar(x2, T + ph, w, ph * pl[i] / top, 3)}"/></g>`;
+  }
   s += `<text x="${L}" y="${H - 6}">Start</text><text x="${(L + W) / 2}" y="${H - 6}" text-anchor="middle">Middle</text><text x="${W}" y="${H - 6}" text-anchor="end">End</text>`;
   $("position").innerHTML = s + "</svg>"; bindTips($("position").firstChild);
 })();
 
-// ---- episode strip ----
+// ---- butterfly strip: Tamara up, Hila down ----
 (function () {
-  const W = 920, H = 170, L = 30, T = 10, B = 22, ph = H - T - B, bw = (W - L) / eps.length, top = niceMax(Math.max(...eps.map(e => e.n)));
+  const W = 920, H = 260, L = 34, T = 8, B = 22, half = (H - T - B) / 2, mid = T + half, bw = (W - L) / eps.length;
+  const top = niceMax(Math.max(...eps.flatMap(e => [e.t, e.h])));
   let s = `<svg viewBox="0 0 ${W} ${H}">`;
-  [0, 0.5, 1].forEach(f => { const yy = T + ph * (1 - f); s += `<line class="gl" x1="${L}" x2="${W}" y1="${yy}" y2="${yy}"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${top * f}</text>`; });
+  [1, 0.5].forEach(f => {
+    s += `<line class="gl" x1="${L}" x2="${W}" y1="${mid - half * f}" y2="${mid - half * f}"/><text x="${L - 6}" y="${mid - half * f + 4}" text-anchor="end">${top * f}</text>`;
+    s += `<line class="gl" x1="${L}" x2="${W}" y1="${mid + half * f}" y2="${mid + half * f}"/><text x="${L - 6}" y="${mid + half * f + 4}" text-anchor="end">${top * f}</text>`;
+  });
   let lastM = "";
   eps.forEach((e, i) => {
-    const x = L + i * bw, h = ph * e.n / top, m = e.date.slice(5, 7);
+    const x = L + i * bw, m = e.date.slice(5, 7), w = Math.max(1, bw - 2);
     if (m !== lastM) { s += `<text x="${x}" y="${H - 5}">${MONTHS[+m - 1]}</text>`; lastM = m; }
-    s += `<g class="grp" data-tip="<b>${esc(e.title)}</b><br>${e.date} · ${e.n} mentions (${e.ethan} by Ethan)"><rect class="hit" x="${x}" y="${T}" width="${bw}" height="${ph}"/>`;
-    s += e.n ? `<rect class="mark" fill="var(--one)" x="${x + 0.5}" y="${T + ph - h}" width="${Math.max(1, bw - 1)}" height="${h}" rx="1"/>` : `<rect class="mark" fill="var(--rule)" x="${x + 0.5}" y="${T + ph - 2}" width="${Math.max(1, bw - 1)}" height="2"/>`;
-    s += `</g>`;
+    s += `<g class="grp" data-tip="<b>${esc(e.title)}</b><br>${e.date}<br>Tamara: ${e.t} · Hila: ${e.h}"><rect class="hit" x="${x}" y="${T}" width="${bw}" height="${2 * half}"/>`;
+    s += `<path class="mark" fill="var(--tam)" d="${vbar(x + 1, mid - 1, w, half * e.t / top, 2)}"/>`;
+    s += `<path class="mark" fill="var(--hila)" d="${vbarDown(x + 1, mid + 1, w, half * e.h / top, 2)}"/></g>`;
   });
+  s += `<line x1="${L}" x2="${W}" y1="${mid}" y2="${mid}" stroke="var(--muted)" stroke-width="1"/>`;
+  s += `<text class="val" x="${W}" y="${T + 12}" text-anchor="end">Tamara ↑</text><text class="val" x="${W}" y="${T + 2 * half - 4}" text-anchor="end">Hila ↓</text>`;
   $("strip").innerHTML = s + "</svg>"; bindTips($("strip").firstChild);
 })();
 
-// ---- top episodes ----
-hbars($("topeps"), [...eps].sort((a, b) => b.n - a.n).slice(0, 8).map(e => ({
-  label: e.title.replace(/ - H3 (Show|After Dark) #\d+/, "").slice(0, 26) + (e.title.length > 26 ? "…" : ""),
-  value: e.n, text: `${e.n} · ${e.hours.toFixed(1)} h`, tip: `<b>${esc(e.title)}</b><br>${e.date} · ${e.hours.toFixed(1)} hours<br>${e.n} mentions (${(e.n / e.hours).toFixed(1)} per hour), ${e.ethan} by Ethan`
-})), "var(--one)", { labelW: 190 });
+// ---- top episodes (same scale on both sides) ----
+(function () {
+  const topMax = Math.max(...eps.map(e => Math.max(e.t, e.h)));
+  SIDES.forEach(([k, side, name, c]) => {
+    hbars($(`top-${side}`), [...eps].sort((a, b) => b[k] - a[k]).slice(0, 6).map(e => ({
+      label: shortTitle(e.title).slice(0, 26) + (shortTitle(e.title).length > 26 ? "…" : ""), value: e[k], text: `${e[k]} · ${e.hours.toFixed(1)} h`,
+      tip: `<b>${esc(e.title)}</b><br>${e.date} · ${e.hours.toFixed(1)} hours<br>Tamara: ${e.t} · Hila: ${e.h}`
+    })), c, { labelW: 190, max: topMax });
+  });
+})();
 
-// ---- show type ----
-hbars($("shows"), ["H3 Show", "After Dark", "Other"].map(k => {
-  const es = eps.filter(e => e.show === k), n = es.reduce((a, e) => a + e.n, 0), h = es.reduce((a, e) => a + e.hours, 0);
-  const w = es.filter(e => e.n > 0).length, name = k === "Other" ? "Specials & other" : k;
-  return { label: name, value: n / h, text: `${(n / h).toFixed(1)}/h · in ${w} of ${es.length}`,
-    tip: `<b>${name}</b><br>${es.length} episodes, ${h.toFixed(0)} hours, ${n} mentions<br>${(n / h).toFixed(2)} per hour · ${(n / es.length).toFixed(1)} per episode<br>mentioned in ${w} of ${es.length} episodes` };
-}), "var(--one)", { labelW: 130 });
+// ---- nearby: grouped horizontal bars ----
+(function () {
+  const names = Object.keys(D.tam.lift).filter(p => p !== "Hila" && p !== "Tamara" && (D.tam.lift[p]?.[0] >= 10 || D.hila.lift[p]?.[0] >= 10));
+  const pairs = [["Each other", D.tam.lift.Hila, D.hila.lift.Tamara], ...names.map(p => [p, D.tam.lift[p], D.hila.lift[p]])];
+  const ok = v => v && v[0] >= 10 ? v[1] : 0;
+  pairs.sort((a, b) => Math.max(ok(b[1]), ok(b[2])) - Math.max(ok(a[1]), ok(a[2])));
+  const W = 920, rowH = 34, H = pairs.length * rowH + 6, labelW = 100, max = Math.max(...pairs.flatMap(p => [ok(p[1]), ok(p[2])])), plotW = W - labelW - 60;
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  const x1 = labelW + plotW / max;
+  s += `<line x1="${x1}" x2="${x1}" y1="0" y2="${H}" class="cut"/><text x="${x1 + 4}" y="${H - 2}">1× = chance</text>`;
+  pairs.forEach(([p, a, b], i) => {
+    const y = i * rowH;
+    s += `<g class="grp" data-tip="<b>${p}</b><br>Near Tamara: ${a && a[0] >= 10 ? `${a[0]} times, ${a[1].toFixed(1)}×` : `${a ? a[0] : 0} times (too few)`}<br>Near Hila: ${b && b[0] >= 10 ? `${b[0]} times, ${b[1].toFixed(1)}×` : `${b ? b[0] : 0} times (too few)`}"><rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}"/>`;
+    s += `<text class="lab" x="${labelW - 8}" y="${y + 20}" text-anchor="end">${p}</text>`;
+    [[ok(a), "var(--tam)", y + 4], [ok(b), "var(--hila)", y + 18]].forEach(([v, c, yy]) => {
+      const w = plotW * v / max;
+      s += `<path class="mark" fill="${c}" d="${hbar(labelW, yy, w, 12, 3)}"/>`;
+      if (v) s += `<text class="val" x="${labelW + w + 5}" y="${yy + 10}" style="font-size:10px">${v.toFixed(1)}×</text>`;
+    });
+    s += `</g>`;
+  });
+  $("nearby").innerHTML = s + "</svg>"; bindTips($("nearby").firstChild);
+})();
 
-// ---- nearby people, words ----
-hbars($("nearby"), D.lift.filter(r => r[1] >= 20).map(([p, v, l]) => ({ label: p, value: l, text: l.toFixed(1) + "×", tip: `<b>${p}</b><br>${v} times within 30 s of Tamara<br>${l.toFixed(1)}× what chance would give` })), "var(--one)", { labelW: 70 });
-hbars($("words"), D.words.map(([w, v]) => ({ label: `"${w}"`, value: v, tip: `"${w}" in the same sentence ${v} times` })), "var(--one)", { labelW: 90 });
+// ---- words ----
+(function () {
+  const max = Math.max(...D.tam.words.map(w => w[1]), ...D.hila.words.map(w => w[1]));
+  SIDES.forEach(([, side, name, c]) => hbars($(`words-${side}`), D[side].words.map(([w, v]) => ({ label: `"${w}"`, value: v, tip: `"${w}" in the same sentence as "${name}" ${v} times` })), c, { labelW: 100, max }));
+})();
+
+// ---- time to first mention: cumulative share of episodes ----
+(function () {
+  const F = { tam: D.extra.tam.first, hila: D.extra.hila.first };
+  const maxMin = 240, W = 920, H = 240, L = 40, R = 16, T = 14, B = 26, pw = W - L - R, ph = H - T - B;
+  const share = (k, m) => F[k].filter(v => v <= m).length / F[k].length;
+  const x = m => L + pw * m / maxMin, y = v => T + ph * (1 - v);
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => s += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`);
+  [0, 30, 60, 90, 120, 150, 180, 210, 240].forEach(m => s += `<text x="${x(m)}" y="${H - 6}" text-anchor="middle">${m === 0 ? "0 min" : m === 240 ? "4 h" : m}</text>`);
+  SIDES.forEach(([, k, name, c]) => {
+    let pts = [];
+    for (let m = 0; m <= maxMin; m += 1) pts.push(`${x(m)},${y(share(k, m))}`);
+    s += `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${pts.join(" ")}"/>`;
+    const med = [...F[k]].sort((a, b) => a - b)[Math.floor(F[k].length / 2)];
+    s += `<circle cx="${x(med)}" cy="${y(0.5)}" r="4.5" fill="${c}" stroke="var(--panel)" stroke-width="2"/>`;
+    s += `<text class="val" x="${x(med) + (k === "tam" ? 8 : -8)}" y="${y(0.5) + (k === "tam" ? 16 : -8)}" text-anchor="${k === "tam" ? "start" : "end"}">${name}: half by ${Math.round(med)} min</text>`;
+  });
+  for (let m = 0; m < maxMin; m += 5) {
+    s += `<g class="grp" data-tip="<b>By ${m + 5} minutes in</b><br>Tamara: ${Math.round(100 * share("tam", m + 5))}% of episodes<br>Hila: ${Math.round(100 * share("hila", m + 5))}% of episodes"><rect class="hit" x="${x(m)}" y="${T}" width="${x(m + 5) - x(m)}" height="${ph}"/></g>`;
+  }
+  $("first").innerHTML = s + "</svg>"; bindTips($("first").firstChild);
+})();
+
+// ---- Super Chat counts: separate bars for Ethan and the crew ----
+(function () {
+  const rows = SIDES.map(([, k, name, c]) => { const ch = D.extra[k].chat; return { name, c, e: ch.ethan_flag, o: ch.other_flag, all: ch.ethan_n + ch.other_n }; });
+  const pct = (a, b) => Math.round(100 * a / b) + "%";
+  const W = 920, headH = 26, barH = 30, groupGap = 14, labelW = 110, plotW = W - labelW - 120;
+  const H = rows.length * (headH + 2 * barH) + (rows.length - 1) * groupGap;
+  const max = Math.max(...rows.flatMap(r => [r.e, r.o]));
+  let s = `<svg viewBox="0 0 ${W} ${H}">`, y = 0;
+  rows.forEach(r => {
+    const total = r.e + r.o;
+    s += `<text class="val" x="0" y="${y + 17}">${r.name}: ${total} total · ${pct(total, r.all)} of all "${r.name}" mentions</text>`;
+    y += headH;
+    [["Read by Ethan", r.e, 1], ["Read by the crew", r.o, 0.45]].forEach(([label, v, op]) => {
+      const w = plotW * v / max;
+      s += `<g class="grp" data-tip="<b>&quot;${r.name}&quot; · ${label.toLowerCase()}</b><br>${v} Super Chat mentions<br>${pct(v, total)} of ${total}"><rect class="hit" x="0" y="${y}" width="${W}" height="${barH}"/>`;
+      s += `<text class="lab" x="${labelW - 8}" y="${y + barH / 2 + 4}" text-anchor="end">${label}</text>`;
+      s += `<path class="mark" fill="${r.c}" fill-opacity="${op}" d="${hbar(labelW, y + 6, w, barH - 12)}"/>`;
+      s += `<text class="val" x="${labelW + w + 8}" y="${y + barH / 2 + 4}">${v} (${pct(v, total)})</text></g>`;
+      y += barH;
+    });
+    y += groupGap;
+  });
+  $("chat").innerHTML = s + "</svg>"; bindTips($("chat").firstChild);
+})();
 
 // ---- bookends & quotes ----
-$("bookends").innerHTML = [["First mention, in the year's first episode", D.first], ["Last mention, two days before the newest episode", D.last]].map(([k, [d, q, t]]) =>
+$("bookends").innerHTML = [["Tamara · first", D.tam.first], ["Tamara · last", D.tam.last], ["Hila · first (in a sponsor read)", D.hila.first], ["Hila · last", D.hila.last]].map(([k, [d, q, t]]) =>
   `<div><span class="k">${k} · ${d}</span><q>${esc(q)}</q><small style="color:var(--muted)">${esc(t)}</small></div>`).join("");
-$("quotes").innerHTML = D.quotes.map(q => `<li><q>${esc(q.q)}</q><small><span class="chip ${q.ethan ? "e" : "o"}">${q.ethan ? "Ethan" : "Someone else"}</span>${q.date} · ${esc(q.title)}</small></li>`).join("");
 </script>
 </body>
 </html>
